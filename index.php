@@ -7,6 +7,7 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/includes/theme.php';
 
 $userId = (int)$_SESSION['user_id'];
 
@@ -22,24 +23,19 @@ function escape($value) {
     );
 }
 
-// Default settings
+// Default user settings
 $displayName = $_SESSION['username'];
-$theme = 'day';
 $boardSize = 4;
 $imageMode = 'santa';
-$reducedMotion = 0;
-$autoTheme = 0;
 $settingsError = '';
 
-// Load saved user settings
+// Load saved profile and game preferences
 try {
+
     $stmt = $conn->prepare(
         "SELECT p.display_name,
-                pref.theme,
                 pref.board_size,
-                pref.image_mode,
-                pref.reduced_motion,
-                pref.auto_theme
+                pref.image_mode
          FROM p3_profiles p
          JOIN p3_preferences pref
             ON p.user_id = pref.user_id
@@ -51,30 +47,44 @@ try {
 
     $stmt->bind_result(
         $savedName,
-        $savedTheme,
         $savedSize,
-        $savedImage,
-        $savedMotion,
-        $savedAutoTheme
+        $savedImage
     );
 
     if ($stmt->fetch()) {
+
         $displayName = $savedName;
-        $theme = $savedTheme;
         $boardSize = $savedSize;
         $imageMode = $savedImage;
-        $reducedMotion = $savedMotion;
-        $autoTheme = $savedAutoTheme;
+
+    } else {
+
+        $settingsError =
+            'Saved preferences could not be found.';
     }
 
     $stmt->close();
 
 } catch (Throwable $e) {
+
     error_log('Unable to load homepage preferences.');
+
     $settingsError =
         'Saved preferences are temporarily unavailable.';
 }
 
+// Load shared advanced theme settings
+$themeSettings = loadThemeSettings($conn, $userId);
+
+$theme = $themeSettings['theme'];
+$autoTheme = $themeSettings['auto_theme'];
+$reducedMotion = $themeSettings['reduced_motion'];
+
+if (isset($themeSettings['error'])) {
+    $settingsError = $themeSettings['error'];
+}
+
+// Image mode display names
 $imageNames = [
     'santa' => 'Santa Claus',
     'snowman' => 'Snowman',
@@ -83,6 +93,7 @@ $imageNames = [
 
 $imageName = $imageNames[$imageMode] ?? 'Santa Claus';
 
+// Main website features
 $features = [
     [
         'icon' => '🧩',
@@ -138,9 +149,11 @@ $features = [
 <!DOCTYPE html>
 <html lang="en"
       data-theme="<?= escape($theme) ?>"
+      data-auto-theme="<?= $autoTheme ? 'true' : 'false' ?>"
       data-reduced-motion="<?= $reducedMotion ? 'true' : 'false' ?>">
 
 <head>
+
     <meta charset="UTF-8">
 
     <meta name="viewport"
@@ -152,6 +165,9 @@ $features = [
     <title>Santa's Workshop | Home</title>
 
     <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/themes.js" defer></script>
+
 </head>
 
 <body>
@@ -159,6 +175,8 @@ $features = [
 <a class="skip-link" href="#main-content">
     Skip to main content
 </a>
+
+<!-- Website Header -->
 
 <header>
 
@@ -175,36 +193,62 @@ $features = [
         </a>
 
         <?php if (is_file(__DIR__ . '/game.php')): ?>
-            <a href="game.php">Play Game</a>
+
+            <a href="game.php">
+                Play Game
+            </a>
+
         <?php endif; ?>
 
         <?php if (is_file(__DIR__ . '/leaderboard.php')): ?>
-            <a href="leaderboard.php">Leaderboard</a>
+
+            <a href="leaderboard.php">
+                Leaderboard
+            </a>
+
         <?php endif; ?>
 
         <?php if (is_file(__DIR__ . '/rewards.php')): ?>
-            <a href="rewards.php">Gifts</a>
+
+            <a href="rewards.php">
+                Gifts
+            </a>
+
         <?php endif; ?>
 
         <?php if (is_file(__DIR__ . '/story.php')): ?>
-            <a href="story.php">Story</a>
+
+            <a href="story.php">
+                Story
+            </a>
+
         <?php endif; ?>
 
         <?php if (is_file(__DIR__ . '/friends.php')): ?>
-            <a href="friends.php">Friends</a>
+
+            <a href="friends.php">
+                Friends
+            </a>
+
         <?php endif; ?>
 
     </nav>
 
 </header>
 
+<!-- Main Content -->
+
 <main id="main-content">
 
     <?php if ($settingsError !== ''): ?>
+
         <p class="error-message" role="alert">
             <?= escape($settingsError) ?>
         </p>
+
     <?php endif; ?>
+
+    <!-- Welcome Section -->
 
     <section class="hero"
              aria-labelledby="hero-title">
@@ -233,7 +277,9 @@ $features = [
 
                 <a class="button button-secondary"
                    href="game.php">
+
                     🧩 Start Adventure
+
                 </a>
 
             <?php else: ?>
@@ -245,12 +291,16 @@ $features = [
             <?php endif; ?>
 
             <a class="button" href="profile.php">
+
                 ⚙️ Customize Experience
+
             </a>
 
         </div>
 
     </section>
+
+    <!-- Personalized Game Settings -->
 
     <section aria-labelledby="settings-title">
 
@@ -260,37 +310,69 @@ $features = [
 
         <div class="settings-grid">
 
-            <div class="setting-item">
-                <span aria-hidden="true">🎨</span>
-                <strong>Theme</strong>
-                <p><?= escape(ucfirst($theme)) ?></p>
-            </div>
+            <!-- Active Theme -->
 
             <div class="setting-item">
+
+                <span aria-hidden="true">🎨</span>
+
+                <strong>Theme</strong>
+
+                <p id="active-theme">
+                    <?= escape(ucfirst($theme)) ?>
+                </p>
+
+            </div>
+
+            <!-- Board Size -->
+
+            <div class="setting-item">
+
                 <span aria-hidden="true">🧩</span>
+
                 <strong>Board Size</strong>
+
                 <p>
                     <?= (int)$boardSize ?>
                     ×
                     <?= (int)$boardSize ?>
                 </p>
+
             </div>
 
+            <!-- Image Mode -->
+
             <div class="setting-item">
+
                 <span aria-hidden="true">🖼️</span>
+
                 <strong>Image Mode</strong>
-                <p><?= escape($imageName) ?></p>
+
+                <p>
+                    <?= escape($imageName) ?>
+                </p>
+
             </div>
 
+            <!-- Reduced Motion -->
+
             <div class="setting-item">
+
                 <span aria-hidden="true">✨</span>
+
                 <strong>Reduced Motion</strong>
-                <p><?= $reducedMotion ? 'Enabled' : 'Disabled' ?></p>
+
+                <p id="active-motion">
+                    <?= $reducedMotion ? 'Enabled' : 'Disabled' ?>
+                </p>
+
             </div>
 
         </div>
 
     </section>
+
+    <!-- Main Feature Cards -->
 
     <section aria-labelledby="features-title">
 
@@ -306,7 +388,9 @@ $features = [
 
                     <div class="feature-icon"
                          aria-hidden="true">
+
                         <?= escape($feature['icon']) ?>
+
                     </div>
 
                     <h3>
@@ -344,6 +428,8 @@ $features = [
 
     </section>
 
+    <!-- Logout -->
+
     <form class="logout-form"
           method="POST"
           action="logout.php">
@@ -354,12 +440,16 @@ $features = [
 
         <button type="submit"
                 class="button-secondary">
+
             Log Out
+
         </button>
 
     </form>
 
 </main>
+
+<!-- Website Footer -->
 
 <footer>
 

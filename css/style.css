@@ -568,3 +568,99 @@ footer {
         padding: 15px 8px;
     }
 }
+/* =========================
+   13. Advanced Theme Animation
+========================= */
+
+.snow-container {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 50;
+}
+
+.snowflake {
+    position: absolute;
+    top: -30px;
+    color: #7299b3;
+    user-select: none;
+    pointer-events: none;
+
+    animation-name: snowfall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+[data-theme="night"] .snowflake {
+    color: #e4f4ff;
+}
+
+@keyframes snowfall {
+
+    from {
+        transform:
+            translate3d(0, -30px, 0)
+            rotate(0deg);
+    }
+
+    to {
+        transform:
+            translate3d(35px, 110vh, 0)
+            rotate(360deg);
+    }
+}
+
+[data-reduced-motion="true"] .snow-container {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .snow-container {
+        display: none;
+    }
+}
+/* =========================
+   14. Advanced Theme Settings
+========================= */
+
+.theme-note {
+    padding: 18px;
+    margin-top: 15px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 0.95rem;
+}
+
+.theme-note h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.theme-note p {
+    margin: 10px 0;
+}
+
+.theme-note p:last-child {
+    margin-bottom: 0;
+}
+
+.profile-container .settings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 10px 0;
+}
+
+@media (max-width: 400px) {
+
+    .theme-note {
+        padding: 12px;
+    }
+
+    .profile-container .setting-item {
+        padding: 12px 6px;
+    }
+}

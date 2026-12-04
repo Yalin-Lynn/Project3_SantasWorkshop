@@ -10,14 +10,20 @@ Today, I successfully connected to the CODD MariaDB database and created three p
 
 I successfully established the PHP connection to the CODD MySQL database and implemented user registration, login, logout, and session management. User registration automatically creates account information, personal profiles, and default game preferences. During testing, I encountered a missing login page issue, which was resolved by implementing and uploading the required PHP files. All authentication tests passed, including password validation, duplicate registration prevention, session persistence, and access control. The next step is to implement user profile management and personalized game preferences.
 
-### December 4, 2026 — User Profile and Game Preferences
+### December 5, 2026 — User Profile and Game Preferences
 
 **Member: Yalin Zhang**
 
 I implemented the user profile and game preference management features, allowing users to update their display names, biographies, themes, image modes, board sizes, and accessibility settings. The profile and preferences are stored in MySQL and remain available after refreshing the page or logging in again. I also updated the homepage navigation to provide access to the profile page. The next step is to develop the Christmas-themed website layout and responsive CSS styling.
 
-### December 4, 2026 — Website Design and Responsive Layout
+### December 6, 2026 — Website Design and Responsive Layout
 
 **Member: Yalin Zhang**
 
 I designed and implemented a Christmas-themed website with consistent styling across the login, registration, profile, and homepage interfaces. The homepage displays personalized user preferences retrieved from MySQL and provides navigation to six major project features. I implemented responsive layouts, keyboard focus indicators, day and night theme styles, and reduced-motion support. The next step is to implement advanced theme customization and automatic theme switching.
+
+### December 6, 2026 — G1 Advanced Theme Implementation
+
+**Member: Yalin Zhang**
+
+I implemented the advanced theme system, including manual day and night themes, automatic theme switching based on local device time, decorative snowfall animations, and reduced-motion accessibility settings. I created a shared PHP theme helper and a JavaScript theme controller to maintain consistent visual settings across the homepage and profile page. User preferences are stored in MySQL, and automatic theme settings take priority over manual selections, while reduced-motion preferences override decorative animations. I successfully tested the theme switching and snowfall functionality. The next step is to implement the Christmas gift and achievement reward system.
