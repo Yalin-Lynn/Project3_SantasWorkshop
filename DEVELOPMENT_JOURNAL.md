@@ -44,3 +44,9 @@ I implemented the branching Christmas story system, including three relational d
 **Member: Yalin Zhang**
 
 I conducted a quantitative performance evaluation of the advanced theme system using the browser Performance API and requestAnimationFrame. I performed 20 alternating day and night theme transitions and recorded an average style and layout computation time of 1.430 milliseconds, an average frame latency of 33.265 milliseconds, and a maximum frame latency of 36.300 milliseconds. The results demonstrated low computation overhead and relatively stable frame latency in the tested browser environment. The original theme was successfully restored after testing without modifying the stored user preferences. I documented the measured results and testing limitations for the final project evaluation and presentation.
+
+### December 6, 2026 — Team Page and Navigation
+
+**Member: Yalin Zhang**
+
+I created a responsive team introduction page that presents the project overview, team members, individual responsibilities, graduate feature assignments, technology stack, and collaboration approach. I integrated the team page into the main website navigation and applied consistent Christmas-themed styling. The page also provides links to the GitHub repository and the main application. This implementation improves website navigation and clearly communicates the division of responsibilities between team members.

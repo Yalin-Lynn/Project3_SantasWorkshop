@@ -191,6 +191,9 @@ $features = [
         <a href="profile.php">
             My Profile
         </a>
+        <a href="team.html">
+        Team
+        </a>
 
         <?php if (is_file(__DIR__ . '/game.php')): ?>
 

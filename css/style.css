@@ -1505,3 +1505,224 @@ html[data-reduced-motion="1"] .story-button:hover {
         transform: none !important;
     }
 }
+/* =========================================
+   17. Team Page
+   ========================================= */
+
+.team-page {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px 50px;
+    box-sizing: border-box;
+}
+
+.team-hero {
+    text-align: center;
+    padding: 45px 25px;
+    margin-bottom: 25px;
+    border-radius: 22px;
+    background: linear-gradient(
+        135deg,
+        #103e2e,
+        #24674d
+    );
+    color: #ffffff;
+}
+
+.team-hero h1 {
+    color: #ffffff;
+    margin: 15px 0;
+}
+
+.team-hero p {
+    color: #f1f5f2;
+    line-height: 1.7;
+}
+
+.team-hero-icon {
+    font-size: 4rem;
+}
+
+.team-section {
+    background: var(--surface, #ffffff);
+    color: var(--text, #20382c);
+    border: 1px solid var(--border, #dedfd5);
+    border-radius: 18px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: var(
+        --shadow,
+        0 5px 18px rgba(0, 0, 0, 0.06)
+    );
+}
+
+.team-section h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.team-section p {
+    line-height: 1.8;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.team-member {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--surface-alt, #edf3ee);
+    border: 1px solid var(--border, #d6dfd7);
+    border-top: 4px solid #d4a343;
+    border-radius: 16px;
+    padding: 28px 22px;
+    text-align: center;
+    min-width: 0;
+}
+
+.team-avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100px;
+    height: 100px;
+    background: #ffffff;
+    border: 3px solid #d4a343;
+    border-radius: 50%;
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+}
+
+.team-member h3 {
+    font-size: 1.5rem;
+    margin: 10px 0;
+}
+
+.team-role {
+    font-weight: bold;
+    color: var(--text, #18543c);
+}
+
+.team-member h4 {
+    width: 100%;
+    text-align: left;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.team-member ul {
+    box-sizing: border-box;
+    width: 100%;
+    text-align: left;
+    padding-left: 22px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.team-member li {
+    margin-bottom: 8px;
+}
+
+.team-contact,
+.team-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 46px;
+    background: #18543c;
+    color: #ffffff;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+}
+
+.team-contact {
+    margin-top: auto;
+}
+
+.team-contact:hover,
+.team-button:hover {
+    background: #26734f;
+    color: #ffffff;
+}
+
+.team-contact:focus-visible,
+.team-button:focus-visible {
+    outline: 3px solid #d4a343;
+    outline-offset: 4px;
+}
+
+.team-tech-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        4,
+        minmax(0, 1fr)
+    );
+    gap: 15px;
+}
+
+.team-tech-grid div {
+    background: var(--surface-alt, #edf3ee);
+    color: var(--text, #20382c);
+    border: 1px solid var(--border, #d6dfd7);
+    border-radius: 10px;
+    padding: 18px 10px;
+    text-align: center;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.team-links {
+    text-align: center;
+}
+
+.team-links .team-button {
+    margin: 8px;
+}
+
+@media (max-width: 768px) {
+
+    .team-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .team-tech-grid {
+        grid-template-columns: repeat(
+            2,
+            minmax(0, 1fr)
+        );
+    }
+
+    .team-section {
+        padding: 20px;
+    }
+
+    .team-hero {
+        padding: 30px 18px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .team-page {
+        padding: 20px 12px 35px;
+    }
+
+    .team-member {
+        padding: 20px 15px;
+    }
+
+    .team-links .team-button {
+        display: flex;
+        width: 100%;
+        margin: 10px 0;
+    }
+}
