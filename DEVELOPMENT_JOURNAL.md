@@ -27,3 +27,9 @@ I designed and implemented a Christmas-themed website with consistent styling ac
 **Member: Yalin Zhang**
 
 I implemented the advanced theme system, including manual day and night themes, automatic theme switching based on local device time, decorative snowfall animations, and reduced-motion accessibility settings. I created a shared PHP theme helper and a JavaScript theme controller to maintain consistent visual settings across the homepage and profile page. User preferences are stored in MySQL, and automatic theme settings take priority over manual selections, while reduced-motion preferences override decorative animations. I successfully tested the theme switching and snowfall functionality. The next step is to implement the Christmas gift and achievement reward system.
+
+### December 6, 2026 — G2 Comprehensive Gifts Implementation
+
+**Member: Yalin Zhang**
+
+I implemented the Christmas gift collection system, including three relational database tables, five achievement-based gift definitions, PHP REST-style API endpoints, and a responsive gift collection interface. The system supports gift filtering, collection progress tracking, public sharing, unsharing, and cross-account comparison while protecting private gift collections. I used temporary test records to verify database persistence, duplicate sharing prevention, invalid request rejection, and gift ownership validation. All independent gift functionality and security tests passed. The next step is to implement the branching Christmas story system and later integrate automatic gift unlocking with actual puzzle completion records.
