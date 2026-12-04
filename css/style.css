@@ -1,0 +1,570 @@
+/* Santa's Workshop - Project 3
+   Author: Yalin Zhang
+*/
+
+/* =========================
+   1. Theme Variables
+========================= */
+
+:root {
+    --background: #f5f3eb;
+    --surface: #ffffff;
+    --surface-alt: #edf5ef;
+    --primary: #18543c;
+    --primary-hover: #103c2a;
+    --secondary: #a52435;
+    --gold: #e8bd65;
+    --text: #24352d;
+    --muted: #52645b;
+    --border: #cddbd1;
+    --input-bg: #ffffff;
+    --focus: #a52435;
+    --shadow: 0 12px 35px rgba(24, 84, 60, 0.12);
+}
+
+[data-theme="night"] {
+    color-scheme: dark;
+
+    --background: #0c1728;
+    --surface: #18283e;
+    --surface-alt: #22364d;
+    --primary: #27634d;
+    --primary-hover: #1c4b3a;
+    --secondary: #a52435;
+    --gold: #f3cf80;
+    --text: #f0f5fa;
+    --muted: #b9c9da;
+    --border: #465b73;
+    --input-bg: #101e30;
+    --focus: #f3cf80;
+    --shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* =========================
+   2. Global Layout
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, "Segoe UI", serif;
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.25;
+}
+
+a {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+a:hover {
+    text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* =========================
+   3. Header & Navigation
+========================= */
+
+header {
+    background: var(--primary);
+    color: white;
+    padding: 22px 5%;
+    border-bottom: 4px solid var(--gold);
+}
+
+header h1 {
+    margin: 0 0 12px;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+}
+
+nav a {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 6px 0;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+    color: var(--gold);
+    text-decoration: underline;
+}
+
+nav :focus-visible,
+header :focus-visible {
+    outline-color: white;
+}
+
+main {
+    width: min(1100px, 92%);
+    margin: 35px auto;
+}
+
+/* =========================
+   4. Login & Registration
+========================= */
+
+.auth-container {
+    width: min(460px, 92%);
+    margin: 60px auto;
+    padding: 35px;
+    background: var(--surface);
+    border-radius: 20px;
+    border-top: 6px solid var(--secondary);
+    box-shadow: var(--shadow);
+}
+
+.auth-container h1,
+.auth-container h2 {
+    text-align: center;
+}
+
+.auth-container h1 {
+    font-size: 1.8rem;
+}
+
+.auth-container h2 {
+    color: var(--muted);
+    font-size: 1.4rem;
+}
+
+.auth-container p {
+    text-align: center;
+}
+
+/* =========================
+   5. Forms
+========================= */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input:not([type="checkbox"]):not([type="hidden"]),
+select,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    font: inherit;
+    color: var(--text);
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+input[readonly] {
+    background: var(--surface-alt) !important;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button,
+.button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 44px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 9px;
+    background: var(--primary);
+    color: white;
+    font: inherit;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s,
+                transform 0.2s;
+}
+
+button:hover,
+.button:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.button-secondary {
+    background: var(--secondary);
+}
+
+.button-secondary:hover {
+    background: #821c2a;
+}
+
+.success-message {
+    padding: 12px;
+    color: #14532d;
+    background: #dcfce7;
+    border: 1px solid #86c99b;
+    border-radius: 8px;
+}
+
+.error-message {
+    padding: 12px;
+    color: #991b1b;
+    background: #fee2e2;
+    border: 1px solid #efaaaa;
+    border-radius: 8px;
+}
+
+/* =========================
+   6. Profile Page
+========================= */
+
+.profile-container {
+    max-width: 760px;
+    padding: 30px;
+    background: var(--surface);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+fieldset {
+    min-width: 0;
+    margin: 10px 0;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+legend {
+    padding: 0 10px;
+    font-size: 1.15rem;
+    font-weight: bold;
+}
+
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 12px 0;
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: normal;
+}
+
+input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    accent-color: var(--primary);
+}
+
+/* =========================
+   7. Homepage Hero
+========================= */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 65px 35px;
+    border-radius: 22px;
+    text-align: center;
+    color: white;
+    background: linear-gradient(
+        135deg,
+        #103d2b,
+        #246449
+    );
+    box-shadow: var(--shadow);
+}
+
+[data-theme="night"] .hero {
+    background: linear-gradient(
+        135deg,
+        #0c1728,
+        #294363
+    );
+}
+
+.hero-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.hero h2 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin: 12px 0;
+    color: #f3cf80;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: 15px auto;
+    font-size: 1.1rem;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+/* =========================
+   8. Feature Cards
+========================= */
+
+.section-title {
+    text-align: center;
+    margin-top: 45px;
+    margin-bottom: 25px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 22px;
+}
+
+.feature-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 20px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+}
+
+.feature-icon {
+    font-size: 45px;
+}
+
+.feature-card h3 {
+    margin: 15px 0 5px;
+}
+
+.feature-card p {
+    color: var(--muted);
+}
+
+.feature-card .button {
+    margin-top: auto;
+}
+
+/* =========================
+   9. Footer
+========================= */
+
+footer {
+    margin-top: 50px;
+    padding: 25px 15px;
+    text-align: center;
+    color: white;
+    background: var(--primary);
+    border-top: 4px solid var(--gold);
+}
+
+.logout-form {
+    margin: 25px auto;
+    max-width: 200px;
+}
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 10px;
+    padding: 12px;
+    background: white;
+    color: #103d2b;
+    z-index: 100;
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+/* =========================
+   10. Responsive Design
+========================= */
+
+@media (max-width: 600px) {
+
+    header {
+        text-align: center;
+        padding: 20px 15px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 10px 16px;
+    }
+
+    main {
+        margin: 20px auto;
+    }
+
+    .auth-container {
+        margin: 30px auto;
+        padding: 22px;
+    }
+
+    .profile-container {
+        padding: 18px;
+    }
+
+    fieldset {
+        padding: 15px;
+    }
+
+    .hero {
+        padding: 40px 18px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================
+   11. Reduced Motion
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+[data-reduced-motion="true"],
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+}
+/* =========================
+   12. Homepage Settings
+========================= */
+
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.setting-item {
+    padding: 22px 12px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    overflow-wrap: anywhere;
+}
+
+.setting-item span {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.setting-item strong {
+    display: block;
+}
+
+.setting-item p {
+    margin: 8px 0 0;
+    color: var(--muted);
+}
+
+.coming-soon {
+    display: inline-block;
+    margin-top: auto;
+    padding: 10px 20px;
+    border-radius: 8px;
+    background: var(--surface-alt);
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-weight: bold;
+}
+
+.hero .coming-soon {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+}
+
+@media (max-width: 800px) {
+    .settings-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 400px) {
+    .settings-grid {
+        gap: 10px;
+    }
+
+    .setting-item {
+        padding: 15px 8px;
+    }
+}

@@ -15,3 +15,9 @@ I successfully established the PHP connection to the CODD MySQL database and imp
 **Member: Yalin Zhang**
 
 I implemented the user profile and game preference management features, allowing users to update their display names, biographies, themes, image modes, board sizes, and accessibility settings. The profile and preferences are stored in MySQL and remain available after refreshing the page or logging in again. I also updated the homepage navigation to provide access to the profile page. The next step is to develop the Christmas-themed website layout and responsive CSS styling.
+
+### December 4, 2026 — Website Design and Responsive Layout
+
+**Member: Yalin Zhang**
+
+I designed and implemented a Christmas-themed website with consistent styling across the login, registration, profile, and homepage interfaces. The homepage displays personalized user preferences retrieved from MySQL and provides navigation to six major project features. I implemented responsive layouts, keyboard focus indicators, day and night theme styles, and reduced-motion support. The next step is to implement advanced theme customization and automatic theme switching.
