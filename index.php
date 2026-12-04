@@ -32,15 +32,31 @@ $username = htmlspecialchars(
 
 <body>
 
-<main>
+<header>
 
-    <h1>🎄 Welcome to Santa's Workshop!</h1>
+    <h1>🎄 Santa's Workshop</h1>
+
+    <nav aria-label="Main navigation">
+        <a href="index.php" aria-current="page">Home</a>
+        <a href="profile.php">My Profile</a>
+    </nav>
+
+</header>
+
+<main>
 
     <h2>Hello, <?= $username ?>!</h2>
 
-    <p>You have successfully logged in.</p>
+    <p>Welcome to your winter puzzle adventure!</p>
 
-    <p>Get ready for your winter puzzle adventure!</p>
+    <p>
+        Customize your profile and game preferences
+        before starting your adventure.
+    </p>
+
+    <p>
+        <a href="profile.php">Edit My Profile</a>
+    </p>
 
     <form method="POST" action="logout.php">
 
