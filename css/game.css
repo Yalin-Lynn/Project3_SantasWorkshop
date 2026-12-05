@@ -1,0 +1,1176 @@
+/* ========================================
+   Santa's Workshop - Game Styles
+   Developer: Yunxue Wu
+   CSC 6370 - Project 3
+======================================== */
+
+/* 1. Game theme variables */
+
+:root {
+    --game-bg: #f1f6f2;
+    --game-panel: #ffffff;
+    --game-text: #243b30;
+    --game-muted: #60756a;
+    --game-border: #d6e3da;
+    --game-primary: #216747;
+    --game-primary-hover: #174c34;
+    --game-secondary: #edf5ef;
+    --game-red: #b52d40;
+    --game-gold: #e5b94e;
+    --game-blank: #d4e4da;
+    --game-shadow: 0 6px 22px rgba(25, 60, 40, 0.08);
+    --game-radius: 16px;
+}
+
+html[data-theme="night"] {
+    --game-bg: #101d29;
+    --game-panel: #1c2d3b;
+    --game-text: #f1f5f9;
+    --game-muted: #b6c7d5;
+    --game-border: #405565;
+    --game-primary: #287c59;
+    --game-primary-hover: #216747;
+    --game-secondary: #2b4050;
+    --game-red: #e26b7a;
+    --game-gold: #f4cf70;
+    --game-blank: #101c26;
+    --game-shadow: 0 6px 22px rgba(0, 0, 0, 0.2);
+}
+
+/* 2. Basic layout */
+
+body:has(.game-page) {
+    margin: 0;
+    background: var(--game-bg);
+    color: var(--game-text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.game-page,
+.game-page *,
+.game-header,
+.game-header *,
+.game-footer {
+    box-sizing: border-box;
+}
+
+.game-page [hidden] {
+    display: none !important;
+}
+
+.game-page {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 30px 24px 50px;
+    color: var(--game-text);
+}
+
+/* 3. Header and navigation */
+
+.game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    width: 100%;
+    padding: 18px 30px;
+    background: #194d3b;
+    color: #ffffff;
+}
+
+.game-brand a {
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.game-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.game-header nav a {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: background 0.2s ease;
+}
+
+.game-header nav a:hover,
+.game-header nav a[aria-current="page"] {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.game-user {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* 4. Introduction */
+
+.game-intro {
+    text-align: center;
+    margin: 10px auto 30px;
+}
+
+.game-intro h1 {
+    margin: 10px 0;
+    font-size: clamp(28px, 4vw, 44px);
+    color: var(--game-text);
+}
+
+.game-intro p {
+    margin: 10px 0;
+    line-height: 1.6;
+    color: var(--game-muted);
+}
+
+.game-intro .game-eyebrow {
+    color: var(--game-red);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* 5. Three-column layout */
+
+.game-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(200px, 250px)
+        minmax(0, 1fr)
+        minmax(200px, 250px);
+    gap: 20px;
+    align-items: start;
+}
+
+.game-panel {
+    min-width: 0;
+    padding: 20px;
+    background: var(--game-panel);
+    border: 1px solid var(--game-border);
+    border-radius: var(--game-radius);
+    box-shadow: var(--game-shadow);
+}
+
+.game-panel h2 {
+    color: var(--game-text);
+    font-size: 18px;
+    margin: 0 0 16px;
+}
+
+.game-panel h2:not(:first-child) {
+    margin-top: 26px;
+}
+
+/* 6. Game settings */
+
+.game-field {
+    margin-bottom: 18px;
+}
+
+.game-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.game-field select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px;
+    color: var(--game-text);
+    background: var(--game-panel);
+    border: 1px solid var(--game-border);
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.game-field select:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.difficulty-box {
+    padding: 14px;
+    margin: 18px 0;
+    background: var(--game-secondary);
+    border-radius: 10px;
+    border-left: 4px solid var(--game-primary);
+}
+
+.difficulty-box span {
+    display: block;
+    color: var(--game-muted);
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.difficulty-box strong {
+    display: block;
+    font-size: 22px;
+    color: var(--game-text);
+}
+
+.difficulty-box p {
+    margin: 8px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--game-muted);
+}
+
+/* 7. Buttons */
+
+.game-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 14px;
+    margin: 10px 0;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: bold;
+    font-family: inherit;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.game-button.primary {
+    color: #ffffff;
+    background: var(--game-primary);
+}
+
+.game-button.primary:hover:not(:disabled) {
+    background: var(--game-primary-hover);
+}
+
+.game-button.secondary {
+    color: var(--game-text);
+    background: var(--game-secondary);
+    border-color: var(--game-border);
+}
+
+.game-button.secondary:hover:not(:disabled) {
+    border-color: var(--game-primary);
+    transform: translateY(-1px);
+}
+
+.game-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.game-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.game-checkbox input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--game-primary);
+}
+
+/* 8. Game statistics */
+
+.game-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.game-stat {
+    min-width: 0;
+    padding: 15px 8px;
+    text-align: center;
+    background: var(--game-secondary);
+    border: 1px solid var(--game-border);
+    border-radius: 12px;
+}
+
+.game-stat span {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--game-muted);
+    font-size: 12px;
+}
+
+.game-stat strong {
+    display: block;
+    font-size: clamp(16px, 2.5vw, 27px);
+    font-variant-numeric: tabular-nums;
+    color: var(--game-text);
+    overflow-wrap: anywhere;
+}
+
+/* 9. Puzzle container */
+
+.puzzle-container {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.puzzle-board {
+    --board-size: 4;
+
+    display: grid;
+    grid-template-columns:
+        repeat(var(--board-size), minmax(0, 1fr));
+    grid-template-rows:
+        repeat(var(--board-size), minmax(0, 1fr));
+
+    gap: 3px;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    padding: 6px;
+
+    background: #194d3b;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.puzzle-placeholder {
+    grid-column: 1 / -1;
+    grid-row: 1 / -1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 0;
+    padding: 20px;
+
+    text-align: center;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+/* 10. Puzzle tiles */
+
+.puzzle-tile {
+    position: relative;
+    display: block;
+
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    padding: 0;
+    margin: 0;
+
+    border: 0;
+    border-radius: 3px;
+
+    background-color: #34785a;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+    cursor: default;
+
+    transition:
+        box-shadow 0.15s ease,
+        filter 0.15s ease;
+}
+
+.puzzle-tile.movable {
+    cursor: pointer;
+
+    box-shadow:
+        inset 0 0 0 2px var(--game-gold);
+}
+
+.puzzle-tile.movable:hover {
+    filter: brightness(1.12);
+
+    box-shadow:
+        inset 0 0 0 3px var(--game-gold);
+}
+
+.puzzle-tile[aria-disabled="true"] {
+    cursor: default;
+}
+
+.puzzle-blank {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    background: var(--game-blank);
+    border-radius: 3px;
+}
+
+/* 11. Tile number overlay */
+
+.tile-number {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 20px;
+    min-height: 20px;
+
+    padding: 2px 4px;
+
+    background: rgba(0, 0, 0, 0.75);
+    color: #ffffff;
+
+    border-radius: 4px;
+    font-size: clamp(9px, 1.2vw, 14px);
+    font-weight: bold;
+
+    pointer-events: none;
+}
+
+.puzzle-board[style*="--board-size: 8"]
+.tile-number,
+.puzzle-board[style*="--board-size: 10"]
+.tile-number {
+    top: 1px;
+    left: 1px;
+    min-width: 13px;
+    min-height: 13px;
+    padding: 1px 2px;
+    font-size: 9px;
+}
+
+/* 12. Magic hint styles */
+
+.puzzle-tile.hint-highlight {
+    box-shadow:
+        inset 0 0 0 4px #ffdc52;
+
+    animation: game-hint-pulse 0.8s
+        ease-in-out infinite alternate;
+}
+
+@keyframes game-hint-pulse {
+    from {
+        filter: brightness(1);
+    }
+
+    to {
+        filter: brightness(1.4);
+    }
+}
+
+/* 13. Picture preview */
+
+.preview-overlay {
+    position: absolute;
+    inset: 6px;
+    z-index: 5;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--game-panel);
+}
+
+.preview-overlay img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+
+.reference-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    object-fit: fill;
+
+    border-radius: 10px;
+    border: 1px solid var(--game-border);
+}
+
+/* 14. Status messages */
+
+.game-status {
+    margin-top: 18px;
+    padding: 13px;
+
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+
+    color: var(--game-text);
+    background: var(--game-secondary);
+    border: 1px solid var(--game-border);
+    border-radius: 9px;
+
+    overflow-wrap: anywhere;
+}
+
+.game-status[data-type="success"] {
+    background: #e0f2e5;
+    border-color: #8dc39b;
+    color: #205c36;
+}
+
+.game-status[data-type="error"] {
+    background: #fce8e8;
+    border-color: #e4a0a0;
+    color: #922c2c;
+}
+
+.game-status[data-type="warning"] {
+    background: #fff3d6;
+    border-color: #e6c96e;
+    color: #75560d;
+}
+
+/* 15. Victory animation */
+
+.victory-message {
+    margin-top: 20px;
+    padding: 24px;
+
+    text-align: center;
+
+    background: linear-gradient(
+        135deg,
+        #e5f4e7,
+        #fff2c7
+    );
+
+    color: #194d3b;
+    border: 2px solid #d5b75c;
+    border-radius: 14px;
+
+    animation: game-victory-appear
+        0.5s ease-out;
+}
+
+.victory-message h2 {
+    color: #194d3b;
+    margin: 10px 0;
+    font-size: 25px;
+}
+
+.victory-message p {
+    color: #345a43;
+    line-height: 1.6;
+}
+
+.victory-icon {
+    font-size: 48px;
+    animation: game-victory-bounce
+        0.8s ease-in-out 3;
+}
+
+@keyframes game-victory-appear {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes game-victory-bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* 16. Keyboard instructions */
+
+.keyboard-help {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--game-border);
+}
+
+.keyboard-help strong {
+    font-size: 14px;
+}
+
+.keyboard-help p {
+    margin: 8px 0 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--game-muted);
+}
+
+/* 17. Magic resources */
+
+.magic-balance {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    padding: 15px;
+    background: #fff0c9;
+    color: #765414;
+
+    border: 1px solid #e4c56d;
+    border-radius: 10px;
+}
+
+.magic-balance span {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.magic-balance strong {
+    font-size: 26px;
+    font-variant-numeric: tabular-nums;
+}
+
+.magic-description {
+    font-size: 13px;
+    color: var(--game-muted);
+    line-height: 1.6;
+}
+
+/* 18. Player statistics */
+
+.player-stat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 11px 0;
+    border-bottom: 1px solid var(--game-border);
+}
+
+.player-stat span {
+    font-size: 13px;
+    color: var(--game-muted);
+}
+
+.player-stat strong {
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 19. Game history */
+
+#recent-games {
+    font-size: 13px;
+    color: var(--game-muted);
+}
+
+.history-item {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--game-border);
+}
+
+.history-item strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--game-text);
+}
+
+.history-status {
+    display: inline-block;
+    padding: 4px 7px;
+
+    background: var(--game-secondary);
+    color: var(--game-text);
+
+    border-radius: 5px;
+    font-size: 11px;
+}
+
+.history-item p {
+    margin: 7px 0 0;
+    font-size: 12px;
+}
+
+/* 20. Accessibility */
+
+.game-page button:focus-visible,
+.game-page select:focus-visible,
+.game-page input:focus-visible,
+.game-page a:focus-visible,
+.game-header a:focus-visible {
+    outline: 3px solid #d9a825;
+    outline-offset: 3px;
+}
+
+.game-page .puzzle-tile:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: -4px;
+
+    box-shadow:
+        inset 0 0 0 6px #174c34;
+
+    z-index: 2;
+}
+
+/* 21. Footer */
+
+.game-footer {
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+
+    background: #194d3b;
+    color: #ffffff;
+    font-size: 13px;
+}
+
+/* 22. Tablet layout */
+
+@media (max-width: 1100px) {
+
+    .game-layout {
+        grid-template-columns:
+            minmax(200px, 240px)
+            minmax(0, 1fr);
+    }
+
+    .game-sidebar {
+        grid-column: 1 / -1;
+    }
+
+    .game-sidebar .reference-image {
+        max-width: 220px;
+    }
+
+    .game-header {
+        justify-content: center;
+    }
+}
+
+/* 23. Mobile layout */
+
+@media (max-width: 760px) {
+
+    .game-page {
+        padding: 20px 12px 30px;
+    }
+
+    .game-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .game-sidebar {
+        grid-column: auto;
+    }
+
+    .game-panel {
+        padding: 14px;
+    }
+
+    .game-header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px 12px;
+    }
+
+    .game-header nav {
+        justify-content: center;
+        gap: 4px;
+    }
+
+    .game-header nav a {
+        padding: 7px 9px;
+        font-size: 12px;
+    }
+
+    .game-brand a {
+        font-size: 19px;
+    }
+
+    .game-intro {
+        margin-bottom: 20px;
+    }
+
+    .game-stats {
+        gap: 6px;
+    }
+
+    .game-stat {
+        padding: 12px 4px;
+    }
+
+    .game-stat strong {
+        font-size: 19px;
+    }
+
+    .puzzle-board {
+        gap: 2px;
+        padding: 4px;
+        border-radius: 8px;
+    }
+
+    .tile-number {
+        font-size: 10px;
+        min-width: 15px;
+        min-height: 15px;
+        top: 2px;
+        left: 2px;
+    }
+
+    .preview-overlay {
+        inset: 4px;
+    }
+
+    .game-sidebar .reference-image {
+        max-width: 200px;
+    }
+}
+
+/* 24. Small mobile screens */
+
+@media (max-width: 420px) {
+
+    .game-page {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .game-panel {
+        padding: 10px;
+    }
+
+    .puzzle-board {
+        gap: 1px;
+    }
+
+    .game-stat strong {
+        font-size: 16px;
+    }
+
+    .puzzle-board[style*="--board-size: 10"]
+    .tile-number {
+        font-size: 8px;
+    }
+}
+
+/* 25. Reduced motion support */
+
+html[data-reduced-motion="1"] .game-page *,
+html[data-reduced-motion="true"] .game-page * {
+    animation: none !important;
+    transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .game-page *,
+    .game-header * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+/* ========================================
+   26. Leaderboard Styles
+   Developer: Yunxue Wu
+======================================== */
+
+.leaderboard-page {
+    max-width: 1200px;
+}
+
+.leaderboard-page > .game-panel {
+    margin-bottom: 22px;
+}
+
+/* Leaderboard filters */
+
+.leaderboard-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    align-items: end;
+}
+
+.leaderboard-filter-grid .game-field {
+    margin-bottom: 0;
+}
+
+.leaderboard-filter-grid .game-button {
+    margin: 0;
+    min-height: 44px;
+}
+
+/* Personal best */
+
+.leaderboard-personal .game-stats {
+    margin-bottom: 12px;
+}
+
+.leaderboard-personal .game-stat {
+    padding: 22px 12px;
+}
+
+.leaderboard-personal .game-stat strong {
+    font-size: clamp(18px, 3vw, 30px);
+}
+
+.leaderboard-note {
+    color: var(--game-muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 10px 0;
+}
+
+/* Ranking heading */
+
+.leaderboard-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.leaderboard-heading h2 {
+    margin: 0;
+}
+
+#ranking-count {
+    color: var(--game-muted);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Ranking table */
+
+.leaderboard-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+    border: 1px solid var(--game-border);
+    border-radius: 12px;
+}
+
+.leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    color: var(--game-text);
+}
+
+.leaderboard-table caption {
+    caption-side: bottom;
+    padding: 12px;
+    text-align: left;
+}
+
+.leaderboard-table thead {
+    background: var(--game-primary);
+    color: #ffffff;
+}
+
+.leaderboard-table th {
+    padding: 16px 14px;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.leaderboard-table td {
+    padding: 16px 14px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--game-border);
+    overflow-wrap: anywhere;
+}
+
+.leaderboard-table tbody tr:nth-child(even) {
+    background: var(--game-secondary);
+}
+
+.leaderboard-table tbody tr:hover {
+    background: var(--game-secondary);
+}
+
+.leaderboard-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Rank and numeric columns */
+
+.rank-cell {
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.numeric-cell {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.top-player .rank-cell {
+    font-size: 17px;
+}
+
+/* Highlight current player */
+
+.leaderboard-table tbody tr.current-player {
+    background: #e0f2e5;
+    color: #205c36;
+}
+
+.leaderboard-table tbody tr.current-player td:first-child {
+    box-shadow: inset 4px 0 0 #298653;
+}
+
+.you-label {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 3px 7px;
+    background: #216747;
+    color: #ffffff;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: bold;
+    vertical-align: middle;
+}
+
+/* Empty leaderboard */
+
+.leaderboard-table .leaderboard-empty {
+    padding: 36px 16px;
+    text-align: center;
+    color: var(--game-muted);
+    font-size: 14px;
+}
+
+/* Ranking rules */
+
+.leaderboard-rules ol {
+    margin: 15px 0;
+    padding-left: 24px;
+    color: var(--game-text);
+}
+
+.leaderboard-rules li {
+    padding: 5px 0;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.leaderboard-play {
+    max-width: 260px;
+    margin-top: 20px;
+}
+
+/* Night theme */
+
+html[data-theme="night"]
+.leaderboard-table tbody tr.current-player {
+    background: #254c3d;
+    color: #e2f7e9;
+}
+
+html[data-theme="night"] .you-label {
+    background: #34785a;
+    color: #ffffff;
+}
+
+/* Tablet layout */
+
+@media (max-width: 900px) {
+
+    .leaderboard-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .leaderboard-table th,
+    .leaderboard-table td {
+        padding: 12px 10px;
+    }
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+
+    .leaderboard-page {
+        padding: 16px 10px 30px;
+    }
+
+    .leaderboard-page > .game-panel {
+        margin-bottom: 14px;
+    }
+
+    .leaderboard-filter-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .leaderboard-personal .game-stat {
+        padding: 14px 5px;
+    }
+
+    .leaderboard-personal .game-stat span {
+        font-size: 11px;
+    }
+
+    .leaderboard-personal .game-stat strong {
+        font-size: 16px;
+    }
+
+    .leaderboard-table {
+        min-width: 440px;
+    }
+
+    .leaderboard-table th,
+    .leaderboard-table td {
+        padding: 12px 9px;
+        font-size: 12px;
+    }
+
+    .top-player .rank-cell {
+        font-size: 14px;
+    }
+
+    .leaderboard-play {
+        max-width: none;
+    }
+
+    .leaderboard-rules li {
+        font-size: 13px;
+    }
+}
