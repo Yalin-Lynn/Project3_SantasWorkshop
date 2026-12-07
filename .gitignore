@@ -1,19 +1,16 @@
-# Database credentials
 .env
 .env.*
 !.env.example
+
 db_credentials.php
 config.local.php
+test_conn.php
 
-#IDE settings
 .vscode/
 .idea/
-
-#Operating system files
 .DS_Store
 Thumbs.db
 
-#Temporary files and logs
 *.log
 *.tmp
 *.bak
