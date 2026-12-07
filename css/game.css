@@ -1174,3 +1174,70 @@ html[data-theme="night"] .you-label {
         font-size: 13px;
     }
 }
+/* ========================================
+   Strategic Magic System - G3
+======================================== */
+
+.puzzle-tile.magic-hint {
+    outline: 4px solid #ffd700;
+    outline-offset: -4px;
+    box-shadow:
+        inset 0 0 15px #ffd700,
+        0 0 18px rgba(255, 215, 0, 0.8);
+    animation: magicHintPulse 0.8s ease-in-out infinite alternate;
+    z-index: 2;
+}
+
+@keyframes magicHintPulse {
+    from {
+        filter: brightness(1);
+    }
+
+    to {
+        filter: brightness(1.4);
+    }
+}
+
+#magic-balance {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #c99720;
+}
+
+#magic-uses,
+#magic-status,
+#assistance-category {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin: 8px 0;
+}
+
+#assistance-category {
+    font-weight: 600;
+}
+
+#preview-overlay[hidden],
+#reference-image[hidden] {
+    display: none !important;
+}
+
+#preview-overlay:not([hidden]) {
+    display: flex;
+    z-index: 10;
+}
+
+#preview-overlay img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+
+html[data-reduced-motion="1"] .magic-hint {
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .puzzle-tile.magic-hint {
+        animation: none;
+    }
+}

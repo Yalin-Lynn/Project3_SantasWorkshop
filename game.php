@@ -91,6 +91,8 @@ $musicEnabled = (int)($prefs['music_enabled'] ?? 0);
 
     <script src="js/puzzle.js" defer></script>
 
+    <script src="js/audio.js" defer></script>
+    <script src="js/magic.js" defer></script>
     <script src="js/game.js" defer></script>
 
 </head>
@@ -272,13 +274,17 @@ $musicEnabled = (int)($prefs['music_enabled'] ?? 0);
             </button>
 
             <h2>Game Assistance</h2>
+            <p id="magic-uses" aria-live="polite">Start a game to see available assistance.</p>
+            <p id="magic-status" role="status"></p>
+            <p id="assistance-category">Leaderboard: Unassisted</p>
+            <button type="button" id="magic-refresh" class="game-button secondary">Refresh Magic</button>
 
             <button type="button"
                     id="hint-button"
                     class="game-button secondary"
                     disabled>
 
-                💡 Magic Hint
+                💡 Magic Hint (1 Point)
 
             </button>
 
@@ -287,7 +293,7 @@ $musicEnabled = (int)($prefs['music_enabled'] ?? 0);
                     class="game-button secondary"
                     disabled>
 
-                🖼️ Picture Preview
+                🖼️ Picture Preview (2 Points)
 
             </button>
 
@@ -296,7 +302,7 @@ $musicEnabled = (int)($prefs['music_enabled'] ?? 0);
                     class="game-button secondary"
                     aria-pressed="false">
 
-                🎵 Play Music
+                🎵 Music On
 
             </button>
 
@@ -414,9 +420,10 @@ $musicEnabled = (int)($prefs['music_enabled'] ?? 0);
         <aside class="game-panel game-sidebar">
 
             <h2>Christmas Picture</h2>
+            <p>Use Picture Preview to reveal the completed image temporarily.</p>
 
             <img id="reference-image"
-                 class="reference-image"
+                 class="reference-image" hidden
                  src="images/<?= $imageMode ?>.png"
                  alt="Christmas puzzle reference picture">
 
@@ -426,7 +433,7 @@ $musicEnabled = (int)($prefs['music_enabled'] ?? 0);
 
                 <span>✨ Magic Points</span>
 
-                <strong id="magic-balance">0</strong>
+                <strong id="magic-balance" aria-live="polite">—</strong>
 
             </div>
 

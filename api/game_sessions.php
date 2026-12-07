@@ -459,7 +459,8 @@ try {
 
         success([
             'session' => session_data($row),
-            'score_saved' => true
+            'score_saved' => true,
+            'magic_earned' => 0
         ]);
     }
 
@@ -628,6 +629,8 @@ try {
 
     $stmt->execute();
 
+    $magicEarned = 0;
+
     // Save exactly one score when solved.
 
     if ($completed) {
@@ -661,6 +664,32 @@ try {
         );
 
         $stmt->execute();
+
+        // Award magic only on the verified completion transition.
+        // The session row is already locked; all writes share this transaction.
+        $magicEarned = match ($difficulty) {
+            'easy' => 3,
+            'normal' => 5,
+            'hard' => 8,
+            default => throw new RuntimeException('Invalid stored difficulty.')
+        };
+
+        $stmt = $conn->prepare(
+            "INSERT INTO magic_balances (user_id, balance)
+             VALUES (?, ?)
+             ON DUPLICATE KEY UPDATE balance = balance + VALUES(balance)"
+        );
+        $stmt->bind_param('ii', $userId, $magicEarned);
+        $stmt->execute();
+
+        $rewardRequestId = 'completion:' . $sessionId;
+        $stmt = $conn->prepare(
+            "INSERT INTO magic_ledger
+                (user_id, session_id, delta, reason, request_id)
+             VALUES (?, ?, ?, 'completion', ?)"
+        );
+        $stmt->bind_param('iiis', $userId, $sessionId, $magicEarned, $rewardRequestId);
+        $stmt->execute();
     }
 
     $updated = find_session(
@@ -676,7 +705,8 @@ try {
     success([
         'session' => session_data($updated),
         'completed' => $completed,
-        'score_saved' => $completed
+        'score_saved' => $completed,
+        'magic_earned' => $magicEarned
     ]);
 
 } catch (Throwable $e) {

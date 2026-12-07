@@ -40,6 +40,41 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     const puzzle = new SlidingPuzzle(4);
+    const audio = typeof window.GameAudio === "function"
+        ? new window.GameAudio() : null;
+    const magic = typeof window.MagicSystem === "function"
+        ? new window.MagicSystem(csrfToken) : null;
+    let magicLoading = false;
+    let audioBusy = false;
+    const celebratedRuns = new Set();
+
+    function audioEffect(action) {
+        if (!audio) return;
+        try { action(audio); }
+        catch (error) { console.warn("Audio unavailable", error); }
+    }
+
+    function updateMusicButton() {
+        const enabled = Boolean(audio && audio.isEnabled());
+        elements.music.disabled = !audio || audioBusy;
+        elements.music.setAttribute("aria-pressed", String(enabled));
+        elements.music.textContent = enabled ? "🔇 Music Off" : "🎵 Music On";
+    }
+
+    async function toggleMusic() {
+        if (!audio || audioBusy) return;
+        audioBusy = true;
+        updateMusicButton();
+        try {
+            await audio.toggle();
+        } catch (error) {
+            audioEffect(a => a.disable());
+            setStatus("Audio unavailable. You can still play.", "warning");
+        } finally {
+            audioBusy = false;
+            updateMusicButton();
+        }
+    }
 
     let currentSession = null;
     let busy = false;
@@ -142,11 +177,16 @@ document.addEventListener("DOMContentLoaded", () => {
             ? "Recover Game"
             : "Start New Game";
 
-        // These features will be connected later.
-
-        elements.hint.disabled = true;
-        elements.preview.disabled = true;
-        elements.music.disabled = true;
+        const synced = magic && magic.status && currentSession &&
+            magic.status.run_id === currentSession.run_id &&
+            magic.status.state_version === currentSession.state_version;
+        const blocked = busy || uncertain || !playing || magicLoading || !synced;
+        elements.hint.disabled = blocked || !magic.canUse("hint");
+        elements.preview.disabled = blocked || !magic.canUse("preview");
+        $("magic-refresh").disabled = busy || magicLoading || uncertain || !magic;
+        $("assistance-category").textContent = "Leaderboard: " +
+            (currentSession?.assistance_used ? "Assisted" : "Unassisted");
+        updateMusicButton();
 
         elements.board
             .querySelectorAll(".puzzle-tile")
@@ -545,7 +585,20 @@ document.addEventListener("DOMContentLoaded", () => {
             Number(session.moves)
         );
 
+        magic?.clearEffects();
+        if (magic) magic.status = null;
+        const previousSession = currentSession;
         currentSession = session;
+        audioEffect(a => {
+            a.setPlaying(session.run_status === "playing");
+            a.setMoves(session.moves);
+            if (previousSession &&
+                previousSession.run_id !== session.run_id &&
+                a.isEnabled()) {
+                a.stopVoices();
+                a.startMusic();
+            }
+        });
 
         elements.size.value =
             String(session.size);
@@ -582,9 +635,85 @@ document.addEventListener("DOMContentLoaded", () => {
         if (session.run_status === "completed") {
 
             showVictory();
+            if (previousSession &&
+                previousSession.run_id === session.run_id &&
+                previousSession.run_status === "playing" &&
+                !celebratedRuns.has(session.run_id)) {
+                celebratedRuns.add(session.run_id);
+                audioEffect(a => a.playVictory());
+            }
         }
 
         updateControls();
+    }
+
+    function renderMagic() {
+        const status = magic?.status;
+        $("magic-balance").textContent = status ? String(status.balance) : "—";
+        $("magic-uses").textContent = status?.run_status === "playing"
+            ? `Hints: ${status.hint_remaining} left (${status.hint_seconds}s) · Previews: ${status.preview_remaining} left (${status.preview_seconds}s)`
+            : "Start a game to see available assistance.";
+        updateControls();
+    }
+
+    async function refreshMagic() {
+        if (!magic) {
+            $("magic-status").textContent = "Magic module unavailable.";
+            return;
+        }
+        magicLoading = true;
+        updateControls();
+        try {
+            const status = await magic.loadStatus(currentSession?.run_id);
+            $("magic-status").textContent = currentSession &&
+                status.state_version !== currentSession.state_version
+                ? "Game state changed. Refresh Magic to synchronize."
+                : "";
+        } catch (error) {
+            magic.status = null;
+            $("magic-status").textContent = error.message;
+        } finally {
+            magicLoading = false;
+            renderMagic();
+        }
+    }
+
+    async function useMagic(action) {
+        if (busy || uncertain || !isPlaying() || !magic?.canUse(action)) return;
+        const runId = currentSession.run_id;
+        const version = currentSession.state_version;
+        setBusy(true);
+        magic.clearEffects();
+        try {
+            const result = await magic.spend(action, runId, version);
+            // Read the board again: another tab may have moved a tile.
+            const data = await request("GET", {action: "status", run_id: runId});
+            applySession(data.session);
+            await refreshMagic();
+            if (isPlaying() && currentSession.state_version === result.state_version) {
+                if (action === "hint") {
+                    magic.showHint(elements.board, result.hint_index, result.duration_seconds);
+                    audioEffect(a => a.playHint());
+                    const tile = puzzle.getBoard()[result.hint_index];
+                    setStatus(`Hint: move tile ${tile}. Cost: ${result.cost} point.`, "success");
+                } else {
+                    magic.showPreview(elements.previewOverlay, result.duration_seconds);
+                    setStatus(`Picture preview: ${result.duration_seconds} seconds. Cost: ${result.cost} points.`, "success");
+                }
+            } else {
+                setStatus("Magic spent, but the game changed before the effect could be shown.", "warning");
+            }
+        } catch (error) {
+            try {
+                await recoverSession(runId);
+                setStatus(error.message + " Server state refreshed; no automatic retry.", "warning");
+            } catch {
+                uncertain = true;
+                setStatus("Unable to verify magic request. Click Recover Game.", "error");
+            }
+        } finally {
+            setBusy(false);
+        }
     }
 
     async function recoverSession(runId) {
@@ -598,6 +727,7 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         applySession(data.session);
+            await refreshMagic();
 
         uncertain = false;
 
@@ -646,6 +776,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     );
 
                     applySession(data.session);
+            await refreshMagic();
 
                     pendingStart = null;
 
@@ -718,6 +849,7 @@ document.addEventListener("DOMContentLoaded", () => {
             focusedIndex = 0;
 
             applySession(data.session);
+            await refreshMagic();
 
             pendingStart = null;
 
@@ -761,6 +893,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if (!puzzle.canMove(index)) {
+            audioEffect(a => a.playInvalid());
 
             setStatus(
                 "Only tiles next to the empty space can move.",
@@ -789,9 +922,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             );
 
+            if (data.session.run_status !== "completed") {
+                audioEffect(a => a.playMove());
+            }
             focusedIndex = previousBlank;
 
             applySession(data.session);
+            await refreshMagic();
 
             if (
                 currentSession.run_status === "completed"
@@ -883,6 +1020,7 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             applySession(data.session);
+            await refreshMagic();
 
             setStatus(
                 "Game abandoned. " +
@@ -1221,6 +1359,7 @@ document.addEventListener("DOMContentLoaded", () => {
         updateReference(elements.image.value);
 
         try {
+            await refreshMagic();
 
             const history = await loadHistory();
 
@@ -1279,5 +1418,24 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    elements.hint.addEventListener("click", () => useMagic("hint"));
+    elements.preview.addEventListener("click", () => useMagic("preview"));
+    $("magic-refresh").addEventListener("click", async () => {
+        if (busy || uncertain) return;
+        setBusy(true);
+        try {
+            if (currentSession) await recoverSession(currentSession.run_id);
+            else await refreshMagic();
+        } catch (error) {
+            uncertain = Boolean(currentSession);
+            setStatus(error.message, "error");
+        } finally { setBusy(false); }
+    });
+    elements.music.addEventListener("click", toggleMusic);
+    window.addEventListener("pagehide", () => {
+        magic?.clearEffects();
+        audioEffect(a => a.disable());
+        updateMusicButton();
+    });
     initialize();
 });
