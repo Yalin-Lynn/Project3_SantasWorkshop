@@ -1726,3 +1726,61 @@ html[data-reduced-motion="1"] .story-button:hover {
         margin: 10px 0;
     }
 }
+
+/* =========================================
+   18. Shared Theme Compatibility
+   ========================================= */
+
+/* Support both reduced-motion attribute formats */
+
+html:is([data-reduced-motion="true"],
+        [data-reduced-motion="1"]),
+html:is([data-reduced-motion="true"],
+        [data-reduced-motion="1"]) *,
+html:is([data-reduced-motion="true"],
+        [data-reduced-motion="1"]) *::before,
+html:is([data-reduced-motion="true"],
+        [data-reduced-motion="1"]) *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+}
+
+/* Disable decorative snowfall */
+
+html:is([data-reduced-motion="true"],
+        [data-reduced-motion="1"]) .snow-container {
+    display: none !important;
+}
+
+/* Disable decorative hover movement */
+
+html:is([data-reduced-motion="true"],
+        [data-reduced-motion="1"]) .story-choice-card:hover,
+html:is([data-reduced-motion="true"],
+        [data-reduced-motion="1"]) .story-button:hover,
+html:is([data-reduced-motion="true"],
+        [data-reduced-motion="1"]) .feature-card:hover,
+html:is([data-reduced-motion="true"],
+        [data-reduced-motion="1"]) .gift-card:hover {
+    transform: none !important;
+}
+
+/* Shared navigation compatibility */
+
+header .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    min-width: 0;
+}
+
+@media (max-width: 600px) {
+
+    header .nav-links {
+        width: 100%;
+        justify-content: center;
+        gap: 10px 16px;
+    }
+}

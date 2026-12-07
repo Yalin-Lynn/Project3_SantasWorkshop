@@ -36,7 +36,22 @@ if (empty($_SESSION['csrf_token'])) {
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 try {
-    require '/home/yzhang130/db_credentials.php';
+    $path = realpath(__DIR__);
+
+if (
+    !$path ||
+    !preg_match(
+        '#^(/home/[^/]+)/public_html/#',
+        $path,
+        $matches
+    )
+) {
+    throw new RuntimeException(
+        'Database configuration unavailable.'
+    );
+}
+
+require $matches[1] . '/db_credentials.php';
 
     $conn = new mysqli($host, $user, $pass, $db);
     $conn->set_charset('utf8mb4');

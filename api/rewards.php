@@ -50,7 +50,22 @@ mysqli_report(
 
 try {
 
-    require '/home/yzhang130/db_credentials.php';
+    $path = realpath(__DIR__);
+
+if (
+    !$path ||
+    !preg_match(
+        '#^(/home/[^/]+)/public_html/#',
+        $path,
+        $matches
+    )
+) {
+    throw new RuntimeException(
+        'Database configuration unavailable.'
+    );
+}
+
+require $matches[1] . '/db_credentials.php';
 
     $conn = new mysqli(
         $host,

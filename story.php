@@ -67,31 +67,17 @@ $username = $_SESSION['username'] ?? 'Player';
 
 <header class="site-header">
 
-    <nav class="navbar" aria-label="Main navigation">
+    <<nav class="navbar" aria-label="Main navigation">
 
-        <a class="brand" href="index.php">
-            🎅 Santa's Workshop
-        </a>
+    <a class="brand" href=" ">
+        🎅 Santa's Workshop
+    </a >
 
-        <div class="nav-links">
+    <div class="nav-links">
+        <?php require __DIR__ . '/includes/navigation.php'; ?>
+    </div>
 
-            <a href="index.php">Home</a>
-
-            <?php if (is_file(__DIR__ . '/game.php')): ?>
-                <a href="game.php">Play Puzzle</a>
-            <?php endif; ?>
-
-            <a href="profile.php">My Profile</a>
-
-            <a href="rewards.php">Christmas Gifts</a>
-
-            <a href="story.php" aria-current="page">
-                Christmas Story
-            </a>
-
-        </div>
-
-    </nav>
+</nav>
 
 </header>
 

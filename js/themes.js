@@ -10,11 +10,23 @@
     const savedTheme =
         root.dataset.theme === "night" ? "night" : "day";
 
-    const autoTheme =
-        root.dataset.autoTheme === "true";
+// Support both PHP boolean attribute formats
+function isEnabled(value) {
+    return value === "true" || value === "1";
+}
 
-    const reducedMotion =
-        root.dataset.reducedMotion === "true";
+const autoTheme =
+    isEnabled(root.dataset.autoTheme);
+
+const reducedMotion =
+    isEnabled(root.dataset.reducedMotion);
+
+// Normalize attributes for consistent CSS behavior
+root.dataset.autoTheme =
+    autoTheme ? "true" : "false";
+
+root.dataset.reducedMotion =
+    reducedMotion ? "true" : "false";
 
     const systemMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"

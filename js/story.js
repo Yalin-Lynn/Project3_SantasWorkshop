@@ -52,20 +52,29 @@
         }
     };
 
-
-    // Display status messages
+    // ==========================================
+    // DISPLAY STATUS MESSAGES
+    // ==========================================
 
     function showMessage(message, type = "info") {
+
         const element = $("story-message");
 
         element.textContent = message;
-        element.className = "story-message " + type;
+
+        element.className =
+            "story-message " + type;
     }
 
+    // ==========================================
+    // SEND REQUESTS TO PHP API
+    // ==========================================
 
-    // Send requests to PHP API
-
-    async function request(action, method = "GET", data = {}) {
+    async function request(
+        action,
+        method = "GET",
+        data = {}
+    ) {
 
         const controller = new AbortController();
 
@@ -82,6 +91,7 @@
         };
 
         if (method === "POST") {
+
             options.headers = {
                 "Content-Type": "application/json"
             };
@@ -103,8 +113,10 @@
             const result = await response.json();
 
             if (!response.ok || !result.success) {
+
                 throw new Error(
-                    result.message || "Story request failed."
+                    result.message ||
+                    "Story request failed."
                 );
             }
 
@@ -113,6 +125,7 @@
         } catch (error) {
 
             if (error.name === "AbortError") {
+
                 throw new Error(
                     "Request timed out. Please try again."
                 );
@@ -121,20 +134,54 @@
             throw error;
 
         } finally {
+
             clearTimeout(timeout);
         }
     }
 
+    // ==========================================
+    // CHECK STORY PUZZLE AVAILABILITY
+    // ==========================================
 
-    // Prevent duplicate requests
+    function canPlayStoryPuzzle(progress) {
+
+        return Boolean(
+            progress &&
+            !progress.puzzle_completed &&
+            !progress.story_completed &&
+            !progress.is_ending &&
+
+            [3, 4, 6, 8, 10].includes(
+                progress.required_board_size
+            ) &&
+
+            ["santa", "snowman", "tree"].includes(
+                progress.required_image_mode
+            )
+        );
+    }
+
+    // ==========================================
+    // PREVENT DUPLICATE REQUESTS
+    // ==========================================
 
     function setBusy(value) {
 
         busy = value;
 
+        const progress = storyData
+            ? storyData.progress
+            : null;
+
         $("start-story").disabled = value;
+
         $("restart-story").disabled = value;
+
         $("refresh-story").disabled = value;
+
+        $("play-story-puzzle").disabled =
+            value ||
+            !canPlayStoryPuzzle(progress);
 
         $("story-choices").setAttribute(
             "aria-busy",
@@ -151,53 +198,68 @@
         });
     }
 
-
-    // Show or hide sections
+    // ==========================================
+    // SHOW OR HIDE SECTIONS
+    // ==========================================
 
     function showPanel(id, visible) {
+
         $(id).hidden = !visible;
     }
 
-
-    // Calculate story progress
+    // ==========================================
+    // CALCULATE STORY PROGRESS
+    // ==========================================
 
     function calculateProgress(progress) {
 
         if (progress.story_completed) {
+
             return 100;
         }
 
         if (progress.chapter_code === "intro") {
+
             return 33;
         }
 
         if (progress.puzzle_completed) {
+
             return 85;
         }
 
         return 66;
     }
 
+    // ==========================================
+    // CREATE SAFE DOM ELEMENTS
+    // ==========================================
 
-    // Create safe DOM elements
+    function createElement(
+        tag,
+        className,
+        text
+    ) {
 
-    function createElement(tag, className, text) {
-
-        const element = document.createElement(tag);
+        const element =
+            document.createElement(tag);
 
         if (className) {
+
             element.className = className;
         }
 
         if (text !== undefined) {
+
             element.textContent = text;
         }
 
         return element;
     }
 
-
-    // Render available story choices
+    // ==========================================
+    // RENDER AVAILABLE STORY CHOICES
+    // ==========================================
 
     function renderChoices(choices) {
 
@@ -225,6 +287,7 @@
             );
 
             if (!choice.available) {
+
                 card.classList.add("locked");
             }
 
@@ -234,7 +297,10 @@
                 details.icon
             );
 
-            icon.setAttribute("aria-hidden", "true");
+            icon.setAttribute(
+                "aria-hidden",
+                "true"
+            );
 
             const title = createElement(
                 "h3",
@@ -270,9 +336,15 @@
             button.disabled =
                 busy || !choice.available;
 
-            button.addEventListener("click", () => {
-                chooseStory(choice.choice_code);
-            });
+            button.addEventListener(
+                "click",
+                () => {
+
+                    chooseStory(
+                        choice.choice_code
+                    );
+                }
+            );
 
             card.append(
                 icon,
@@ -298,8 +370,9 @@
         });
     }
 
-
-    // Render story progress and current chapter
+    // ==========================================
+    // RENDER STORY PROGRESS AND CURRENT CHAPTER
+    // ==========================================
 
     function renderStory(data) {
 
@@ -327,9 +400,22 @@
 
         if (!data.started || !data.progress) {
 
-            showPanel("story-puzzle-panel", false);
-            showPanel("story-choices-panel", false);
-            showPanel("story-ending-panel", false);
+            showPanel(
+                "story-puzzle-panel",
+                false
+            );
+
+            showPanel(
+                "story-choices-panel",
+                false
+            );
+
+            showPanel(
+                "story-ending-panel",
+                false
+            );
+
+            $("play-story-puzzle").disabled = true;
 
             return;
         }
@@ -351,7 +437,8 @@
         const percentage =
             calculateProgress(progress);
 
-        $("story-progress").value = percentage;
+        $("story-progress").value =
+            percentage;
 
         $("story-progress").textContent =
             percentage + "%";
@@ -369,14 +456,18 @@
         $("chapter-narrative").textContent =
             progress.narrative;
 
-
-        // Puzzle challenge
+        // ======================================
+        // G4: STORY PUZZLE CHALLENGE
+        // ======================================
 
         const hasPuzzle =
             progress.required_board_size !== null &&
             !progress.story_completed;
 
-        showPanel("story-puzzle-panel", hasPuzzle);
+        showPanel(
+            "story-puzzle-panel",
+            hasPuzzle
+        );
 
         if (hasPuzzle) {
 
@@ -388,38 +479,80 @@
             $("required-image-mode").textContent =
                 imageNames[
                     progress.required_image_mode
-                ] || progress.required_image_mode;
+                ] ||
+                progress.required_image_mode;
 
             $("puzzle-status").textContent =
                 progress.puzzle_completed
                     ? "Completed"
                     : "Not completed";
 
-            $("play-story-puzzle").disabled = true;
+            $("play-story-puzzle").disabled =
+                busy ||
+                !canPlayStoryPuzzle(progress);
+
+            $("play-story-puzzle").textContent =
+                progress.puzzle_completed
+                    ? "Puzzle Completed"
+                    : "Play Story Puzzle";
 
             $("puzzle-integration-note").textContent =
                 progress.puzzle_completed
                     ? "Your next chapter is unlocked."
-                    : "Story puzzle integration is coming soon.";
+                    : "Complete this puzzle to unlock the next chapter.";
+
+        } else {
+
+            $("play-story-puzzle").disabled = true;
         }
 
-
-        // Ending and choices
+        // ======================================
+        // ENDING AND STORY CHOICES
+        // ======================================
 
         showPanel(
             "story-ending-panel",
             progress.story_completed
         );
 
-        renderChoices(data.choices || []);
+        renderChoices(
+            data.choices || []
+        );
     }
 
+    // ==========================================
+    // CLEAR UNAVAILABLE STORY STATE
+    // ==========================================
 
-    // Read current story state
+    function clearStoryState() {
+
+        storyData = null;
+
+        showPanel("story-start-panel", false);
+
+        showPanel("story-progress-panel", false);
+
+        showPanel("story-chapter-panel", false);
+
+        showPanel("story-puzzle-panel", false);
+
+        showPanel("story-choices-panel", false);
+
+        showPanel("story-ending-panel", false);
+
+        showPanel("story-controls", false);
+
+        $("play-story-puzzle").disabled = true;
+    }
+
+    // ==========================================
+    // READ CURRENT STORY STATE
+    // ==========================================
 
     async function loadStory() {
 
         if (busy) {
+
             return;
         }
 
@@ -431,7 +564,9 @@
 
         try {
 
-            const data = await request("status");
+            const data = await request(
+                "status"
+            );
 
             renderStory(data);
 
@@ -444,7 +579,13 @@
 
         } catch (error) {
 
-            showMessage(error.message, "error");
+            clearStoryState();
+
+            showMessage(
+                error.message +
+                " Please reload the page.",
+                "error"
+            );
 
         } finally {
 
@@ -452,8 +593,9 @@
         }
     }
 
-
-    // Handle story changes
+    // ==========================================
+    // HANDLE STORY CHANGES
+    // ==========================================
 
     async function changeStory(
         action,
@@ -462,12 +604,15 @@
     ) {
 
         if (busy) {
+
             return;
         }
 
         setBusy(true);
 
-        showMessage("Saving your adventure...");
+        showMessage(
+            "Saving your adventure..."
+        );
 
         try {
 
@@ -485,6 +630,7 @@
             );
 
             if (data.started) {
+
                 $("chapter-title").focus();
             }
 
@@ -492,25 +638,19 @@
 
             const message = error.message;
 
-            // Read authoritative state after failure
+            // Read authoritative state after failure.
 
             try {
 
-                const latest = await request("status");
+                const latest = await request(
+                    "status"
+                );
 
                 renderStory(latest);
 
             } catch (refreshError) {
 
-                storyData = null;
-
-                showPanel("story-start-panel", false);
-                showPanel("story-progress-panel", false);
-                showPanel("story-chapter-panel", false);
-                showPanel("story-puzzle-panel", false);
-                showPanel("story-choices-panel", false);
-                showPanel("story-ending-panel", false);
-                showPanel("story-controls", false);
+                clearStoryState();
 
                 showMessage(
                     message +
@@ -521,7 +661,10 @@
                 return;
             }
 
-            showMessage(message, "error");
+            showMessage(
+                message,
+                "error"
+            );
 
         } finally {
 
@@ -529,8 +672,9 @@
         }
     }
 
-
-    // Start adventure
+    // ==========================================
+    // START ADVENTURE
+    // ==========================================
 
     function startStory() {
 
@@ -541,12 +685,35 @@
         );
     }
 
-
-    // Select a story branch
+    // ==========================================
+    // SELECT A STORY BRANCH
+    // ==========================================
 
     function chooseStory(choiceCode) {
 
-        if (!storyData || !storyData.progress) {
+        if (
+            busy ||
+            !storyData ||
+            !storyData.progress
+        ) {
+
+            return;
+        }
+
+        const choice = (
+            storyData.choices || []
+        ).find(item =>
+
+            item.choice_code === choiceCode
+        );
+
+        if (!choice || !choice.available) {
+
+            showMessage(
+                "This story choice is unavailable.",
+                "error"
+            );
+
             return;
         }
 
@@ -554,6 +721,7 @@
             "choose",
             {
                 choice_code: choiceCode,
+
                 state_version:
                     storyData.progress.state_version
             },
@@ -561,21 +729,30 @@
         );
     }
 
-
-    // Restart adventure
+    // ==========================================
+    // RESTART ADVENTURE
+    // ==========================================
 
     function restartStory() {
 
-        if (!storyData || !storyData.progress || busy) {
+        if (
+            !storyData ||
+            !storyData.progress ||
+            busy
+        ) {
+
             return;
         }
 
         const confirmed = window.confirm(
+
             "Restart your Christmas adventure? " +
+
             "Your current story progress will be reset."
         );
 
         if (!confirmed) {
+
             return;
         }
 
@@ -589,8 +766,122 @@
         );
     }
 
+    // ==========================================
+    // G4: LAUNCH STORY PUZZLE
+    // ==========================================
 
-    // Register event listeners
+    function playStoryPuzzle() {
+
+        if (
+            busy ||
+            !storyData ||
+            !storyData.progress
+        ) {
+
+            return;
+        }
+
+        const progress =
+            storyData.progress;
+
+        if (!canPlayStoryPuzzle(progress)) {
+
+            showMessage(
+                "This story puzzle is no longer available.",
+                "error"
+            );
+
+            return;
+        }
+
+        const chapterId =
+            progress.current_chapter_id;
+
+        const storyVersion =
+            progress.state_version;
+
+        const size =
+            progress.required_board_size;
+
+        const imageMode =
+            progress.required_image_mode;
+
+        // Validate story chapter and version.
+
+        if (
+            !Number.isSafeInteger(chapterId) ||
+            chapterId <= 0 ||
+            chapterId > 4294967295 ||
+
+            !Number.isSafeInteger(storyVersion) ||
+            storyVersion < 0 ||
+            storyVersion > 4294967294
+        ) {
+
+            showMessage(
+                "Invalid story progress. Please refresh.",
+                "error"
+            );
+
+            return;
+        }
+
+        // Validate required puzzle settings.
+
+        if (
+            ![3, 4, 6, 8, 10].includes(size) ||
+
+            !["santa", "snowman", "tree"].includes(
+                imageMode
+            )
+        ) {
+
+            showMessage(
+                "Invalid story puzzle settings.",
+                "error"
+            );
+
+            return;
+        }
+
+        // Pass requested story context to game.php.
+        //
+        // The game server must independently
+        // validate all these parameters.
+
+        const params = new URLSearchParams({
+
+            mode: "story",
+
+            story_chapter_id:
+                String(chapterId),
+
+            story_state_version:
+                String(storyVersion),
+
+            size:
+                String(size),
+
+            image_mode:
+                imageMode
+        });
+
+        setBusy(true);
+
+        showMessage(
+            "Opening your story puzzle...",
+            "success"
+        );
+
+        window.location.assign(
+
+            "game.php?" + params.toString()
+        );
+    }
+
+    // ==========================================
+    // REGISTER EVENT LISTENERS
+    // ==========================================
 
     $("start-story").addEventListener(
         "click",
@@ -607,8 +898,31 @@
         loadStory
     );
 
+    $("play-story-puzzle").addEventListener(
+        "click",
+        playStoryPuzzle
+    );
 
-    // Initialize story page
+    // ==========================================
+    // REFRESH STORY AFTER BROWSER NAVIGATION
+    // ==========================================
+
+    window.addEventListener(
+        "pageshow",
+        event => {
+
+            if (event.persisted) {
+
+                setBusy(false);
+
+                loadStory();
+            }
+        }
+    );
+
+    // ==========================================
+    // INITIALIZE STORY PAGE
+    // ==========================================
 
     loadStory();
 

@@ -1,0 +1,846 @@
+/*
+ * Santa's Workshop
+ * G5 Social & Collaborative Challenges
+ * Developer: Yunxue Wu
+ */
+
+/* =========================
+   1. Page Layout
+========================= */
+
+.social-page {
+    width: min(1100px, 92%);
+    margin: 30px auto 50px;
+    min-width: 0;
+}
+
+.social-page [hidden] {
+    display: none !important;
+}
+
+.social-header h1 a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.social-welcome {
+    margin: 12px 0 0;
+    color: #ffffff;
+    font-size: 0.95rem;
+}
+
+/* =========================
+   2. Hero
+========================= */
+
+.social-hero {
+    padding: 40px 25px;
+    margin-bottom: 24px;
+    border-radius: 22px;
+
+    background: linear-gradient(
+        135deg,
+        #103e2e,
+        #24674d
+    );
+
+    color: #ffffff;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.social-hero-icon {
+    font-size: 4rem;
+    line-height: 1.2;
+}
+
+.social-hero h1 {
+    margin: 15px 0;
+    color: #ffffff;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+}
+
+.social-hero p {
+    margin: 10px auto;
+    max-width: 650px;
+    color: #f1f5f2;
+}
+
+[data-theme="night"] .social-hero {
+    background: linear-gradient(
+        135deg,
+        #15283e,
+        #294965
+    );
+
+    border: 1px solid var(--border);
+}
+
+/* =========================
+   3. Status Messages
+========================= */
+
+.social-status {
+    padding: 14px 18px;
+    margin: 20px 0;
+
+    background: var(--surface-alt);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    overflow-wrap: anywhere;
+}
+
+.social-status.success {
+    background: #e6f4ea;
+    color: #205c35;
+    border-color: #91c8a1;
+}
+
+.social-status.error {
+    background: #fce8e8;
+    color: #8b2525;
+    border-color: #dca1a1;
+}
+
+[data-theme="night"] .social-status.success {
+    background: #193b2b;
+    color: #bce9ca;
+    border-color: #487c5b;
+}
+
+[data-theme="night"] .social-status.error {
+    background: #492525;
+    color: #ffd0d0;
+    border-color: #995454;
+}
+
+/* =========================
+   4. Statistics
+========================= */
+
+.social-statistics {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.social-stat {
+    min-width: 0;
+    padding: 22px 12px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    text-align: center;
+    box-shadow: var(--shadow);
+    overflow-wrap: anywhere;
+}
+
+.social-stat span {
+    display: block;
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.social-stat strong {
+    display: block;
+    font-size: 2rem;
+    color: var(--text);
+}
+
+.social-stat p {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+/* =========================
+   5. Panels and Grids
+========================= */
+
+.social-panel {
+    min-width: 0;
+    padding: 26px;
+    margin-bottom: 24px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    box-shadow: var(--shadow);
+}
+
+.social-panel h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.social-panel h3 {
+    margin-top: 25px;
+    margin-bottom: 12px;
+}
+
+.social-panel > p {
+    color: var(--muted);
+}
+
+.social-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+.social-grid > * {
+    min-width: 0;
+}
+
+.social-toolbar,
+.social-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.social-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* =========================
+   6. Search Form
+========================= */
+
+.social-search-row {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+}
+
+.social-search-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+.social-search-row button {
+    flex-shrink: 0;
+}
+
+.social-note {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* =========================
+   7. Social Cards
+========================= */
+
+.social-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.social-card {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+
+    min-width: 0;
+    padding: 16px;
+
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.social-avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    font-size: 1.5rem;
+}
+
+.social-card-details {
+    flex: 1;
+    min-width: min(100%, 140px);
+    overflow-wrap: anywhere;
+}
+
+.social-card-details strong {
+    display: block;
+    color: var(--text);
+    font-size: 1.05rem;
+}
+
+.social-card-details p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.social-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+}
+
+.social-empty {
+    padding: 18px 10px;
+    margin: 0;
+
+    color: var(--muted);
+    text-align: center;
+
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+}
+
+.social-tag {
+    display: inline-block;
+
+    padding: 7px 12px;
+
+    background: var(--surface);
+    color: var(--muted);
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+/* =========================
+   8. Buttons
+========================= */
+
+.social-page .social-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    max-width: 100%;
+
+    padding: 10px 18px;
+
+    border: 1px solid var(--primary);
+    border-radius: 9px;
+
+    background: var(--primary);
+    color: #ffffff;
+
+    font: inherit;
+    font-weight: bold;
+    font-size: 0.95rem;
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+    overflow-wrap: anywhere;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.social-page .social-button:not(:disabled):hover {
+    background: var(--primary-hover);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.social-page .social-button.secondary {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.social-page .social-button.secondary:not(:disabled):hover {
+    background: var(--surface-alt);
+    color: var(--text);
+}
+
+.social-page .social-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.social-page .social-button:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+}
+
+/* =========================
+   9. Challenge Creation
+========================= */
+
+#create-challenge-section {
+    border-top: 5px solid var(--gold);
+    scroll-margin-top: 20px;
+}
+
+#selected-friend-name {
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+#challenge-section {
+    scroll-margin-top: 20px;
+}
+
+/* =========================
+   10. Responsive Layout
+========================= */
+
+@media (max-width: 800px) {
+
+    .social-statistics {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .social-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .social-panel {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .social-page {
+        width: 94%;
+        margin-top: 20px;
+    }
+
+    .social-hero {
+        padding: 28px 15px;
+    }
+
+    .social-hero-icon {
+        font-size: 3rem;
+    }
+
+    .social-panel {
+        padding: 16px;
+    }
+
+    .social-statistics {
+        gap: 10px;
+    }
+
+    .social-stat {
+        padding: 16px 8px;
+    }
+
+    .social-stat strong {
+        font-size: 1.6rem;
+    }
+
+    .social-search-row {
+        flex-direction: column;
+    }
+
+    .social-card {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .social-card-actions {
+        width: 100%;
+    }
+
+    .social-card-actions .social-button {
+        flex: 1 1 120px;
+    }
+
+    .social-toolbar,
+    .social-actions {
+        flex-direction: column;
+    }
+
+    .social-toolbar .social-button,
+    .social-actions .social-button {
+        width: 100%;
+    }
+}
+
+/* =========================
+   11. Reduced Motion
+========================= */
+
+html[data-reduced-motion="1"] .social-page *,
+html[data-reduced-motion="true"] .social-page * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+}
+
+html[data-reduced-motion="1"] .social-button:hover,
+html[data-reduced-motion="true"] .social-button:hover {
+    transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .social-page * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .social-page .social-button:hover {
+        transform: none !important;
+    }
+}
+/* ========================================
+   G5 Collaborative Challenge Styles
+   Developer: Yunxue Wu
+======================================== */
+
+.challenge-page {
+    max-width: 1450px;
+}
+
+.challenge-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(190px, 230px)
+        minmax(0, 1fr)
+        minmax(190px, 230px);
+
+    gap: 20px;
+    align-items: start;
+}
+
+.challenge-layout > * {
+    min-width: 0;
+}
+
+.challenge-page .game-panel {
+    overflow-wrap: anywhere;
+}
+
+.challenge-page [hidden] {
+    display: none !important;
+}
+
+/* Team members */
+
+.challenge-participants {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.challenge-player {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+
+    padding: 15px;
+
+    background: var(--game-secondary);
+    color: var(--game-text);
+
+    border: 1px solid var(--game-border);
+    border-radius: 12px;
+
+    overflow-wrap: anywhere;
+}
+
+.challenge-player strong {
+    font-size: 1rem;
+}
+
+.challenge-player-role {
+    color: var(--game-muted);
+    font-size: 0.8rem;
+}
+
+.challenge-player p {
+    margin: 3px 0 0;
+    color: var(--game-muted);
+    font-size: 0.9rem;
+}
+
+.challenge-player-status {
+    display: inline-block;
+
+    padding: 5px 10px;
+
+    border-radius: 15px;
+
+    font-size: 0.8rem;
+    font-weight: bold;
+
+    text-transform: capitalize;
+}
+
+.challenge-player-status[data-status="accepted"] {
+    background: #dcefe2;
+    color: #205b35;
+}
+
+.challenge-player-status[data-status="pending"] {
+    background: #fff0cb;
+    color: #795710;
+}
+
+.challenge-player-status[data-status="declined"] {
+    background: #f9dddd;
+    color: #922c2c;
+}
+
+/* Connection status */
+
+.challenge-connection {
+    padding: 12px;
+
+    border: 1px solid var(--game-border);
+    border-radius: 10px;
+
+    font-size: 0.85rem;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.challenge-connection[data-state="connected"] {
+    background: #e0f2e5;
+    color: #205c36;
+    border-color: #8dc39b;
+}
+
+.challenge-connection[data-state="connecting"] {
+    background: #fff3d6;
+    color: #75560d;
+    border-color: #e6c96e;
+}
+
+.challenge-connection[data-state="offline"] {
+    background: #fce8e8;
+    color: #922c2c;
+    border-color: #e4a0a0;
+}
+
+/* Board controls */
+
+.challenge-board-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-bottom: 15px;
+
+    color: var(--game-muted);
+    font-size: 0.9rem;
+}
+
+.challenge-board-toolbar .game-checkbox {
+    margin: 0;
+}
+
+.challenge-page .puzzle-container {
+    width: 100%;
+    max-width: 720px;
+}
+
+.challenge-page .puzzle-board {
+    width: 100%;
+    min-width: 0;
+}
+
+.challenge-page .puzzle-tile {
+    max-width: 100%;
+}
+
+.challenge-page .puzzle-tile[aria-disabled="true"] {
+    cursor: default;
+}
+
+.challenge-page .tile-number[hidden] {
+    display: none !important;
+}
+
+/* Invitation */
+
+.challenge-invitation {
+    padding: 20px;
+    margin-top: 20px;
+
+    background: var(--game-secondary);
+    color: var(--game-text);
+
+    border: 1px solid var(--game-border);
+    border-left: 5px solid var(--game-gold);
+    border-radius: 12px;
+}
+
+.challenge-note {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--game-muted);
+}
+
+.challenge-rules {
+    padding-left: 20px;
+    margin: 0;
+
+    color: var(--game-muted);
+
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+.challenge-rules li {
+    margin-bottom: 9px;
+}
+
+/* Night mode */
+
+html[data-theme="night"]
+.challenge-player-status[data-status="accepted"],
+html[data-theme="night"]
+.challenge-connection[data-state="connected"] {
+    background: #193b2b;
+    color: #bce9ca;
+}
+
+html[data-theme="night"]
+.challenge-player-status[data-status="pending"],
+html[data-theme="night"]
+.challenge-connection[data-state="connecting"] {
+    background: #493c21;
+    color: #ffe3a1;
+}
+
+html[data-theme="night"]
+.challenge-player-status[data-status="declined"],
+html[data-theme="night"]
+.challenge-connection[data-state="offline"] {
+    background: #492525;
+    color: #ffd0d0;
+}
+
+/* Tablet */
+
+@media (max-width: 1100px) {
+
+    .challenge-layout {
+        grid-template-columns:
+            minmax(180px, 220px)
+            minmax(0, 1fr);
+    }
+
+    .challenge-layout > aside:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .challenge-layout .reference-image {
+        max-width: 220px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+
+    .challenge-layout {
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: 14px;
+    }
+
+    .challenge-layout > aside:last-child {
+        grid-column: auto;
+    }
+
+    .challenge-board-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .challenge-page .game-stat strong {
+        font-size: 16px;
+    }
+
+    .challenge-layout .reference-image {
+        max-width: 180px;
+    }
+}
+
+/* Small mobile screens */
+
+@media (max-width: 420px) {
+
+    .challenge-page .game-stat strong {
+        font-size: 14px;
+    }
+
+    .challenge-page .game-stat span {
+        font-size: 11px;
+    }
+
+    .challenge-player {
+        padding: 12px;
+    }
+}
+
+/* Reduced motion */
+
+html[data-reduced-motion="1"]
+.challenge-page *,
+html[data-reduced-motion="true"]
+.challenge-page * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .challenge-page * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

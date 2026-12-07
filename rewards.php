@@ -66,6 +66,8 @@ $themeSettings = loadThemeSettings($conn, $userId);
     <h1>🎄 Santa's Workshop</h1>
 
     <nav aria-label="Main navigation">
+    <?php require __DIR__ . '/includes/navigation.php'; ?>
+</nav>
 
         <a href="index.php">Home</a>
 
