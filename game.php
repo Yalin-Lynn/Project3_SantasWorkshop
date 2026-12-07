@@ -129,6 +129,8 @@ $musicEnabled = (int)($prefs['music_enabled'] ?? 0);
 
         <a href="friends.php">Friends</a>
 
+        <a href="analytics.php">Analytics</a>
+
         <a href="profile.php">Profile</a>
 
     </nav>

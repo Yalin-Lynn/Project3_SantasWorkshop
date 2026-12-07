@@ -134,6 +134,8 @@ session_write_close();
             Friends
         </a>
 
+        <a href="analytics.php">Analytics</a>
+
         <a href="profile.php">Profile</a>
 
     </nav>

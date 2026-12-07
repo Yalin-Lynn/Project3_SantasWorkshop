@@ -120,6 +120,8 @@ if (!in_array($imageMode, ['santa', 'snowman', 'tree'], true)) {
             Friends
         </a>
 
+        <a href="analytics.php">Analytics</a>
+
         <a href="profile.php">Profile</a>
 
     </nav>

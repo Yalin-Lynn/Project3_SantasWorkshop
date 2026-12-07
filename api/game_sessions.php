@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/adaptive.php';
 
 $userId = require_auth();
 $conn = db();
@@ -64,56 +65,20 @@ function find_session(
     return $row ?: null;
 }
 
+/**
+ * G6: Use the shared adaptive difficulty engine.
+ */
 function choose_difficulty(
     mysqli $conn,
     int $userId
 ): string
 {
-    $stmt = $conn->prepare(
-        "SELECT moves, elapsed_seconds
-         FROM game_sessions
-         WHERE user_id = ?
-         AND run_status = 'completed'
-         ORDER BY updated_at DESC, id DESC
-         LIMIT 3"
+    $prediction = adaptive_for_user(
+        $conn,
+        $userId
     );
 
-    $stmt->bind_param('i', $userId);
-    $stmt->execute();
-
-    $result = $stmt->get_result();
-
-    $count = 0;
-    $totalMoves = 0;
-    $totalSeconds = 0;
-
-    while ($row = $result->fetch_assoc()) {
-
-        $count++;
-
-        $totalMoves += (int)$row['moves'];
-
-        $totalSeconds +=
-            (int)$row['elapsed_seconds'];
-    }
-
-    if ($count === 0) {
-        return 'normal';
-    }
-
-    $avgMoves = $totalMoves / $count;
-
-    $avgSeconds = $totalSeconds / $count;
-
-    if ($avgMoves < 60 && $avgSeconds < 120) {
-        return 'hard';
-    }
-
-    if ($avgMoves > 120 || $avgSeconds > 300) {
-        return 'easy';
-    }
-
-    return 'normal';
+    return $prediction['predicted_difficulty'];
 }
 
 function reject_transaction(
@@ -215,7 +180,9 @@ try {
         fail('Invalid run ID.');
     }
 
+    // ==========================================
     // START GAME
+    // ==========================================
 
     if ($action === 'start') {
 
@@ -257,6 +224,7 @@ try {
         }
 
         // Duplicate start requests return existing state.
+        // No duplicate prediction event is created.
 
         $existing = find_session(
             $conn,
@@ -309,12 +277,20 @@ try {
         $stmt->bind_param('i', $userId);
         $stmt->execute();
 
-        // Difficulty is determined by stored history.
+        // ======================================
+        // G6: ADAPTIVE DIFFICULTY PREDICTION
+        // ======================================
 
-        $difficulty = choose_difficulty(
+        // Difficulty is determined by stored history.
+        // The same model is shared with the analytics API.
+
+        $prediction = adaptive_for_user(
             $conn,
             $userId
         );
+
+        $difficulty =
+            $prediction['predicted_difficulty'];
 
         $board = shuffled_board(
             $size,
@@ -349,12 +325,104 @@ try {
 
         $stmt->execute();
 
+        // ======================================
+        // G6: PREDICTION EVENT LOGGING
+        // ======================================
+
+        // Capture the new session ID immediately.
+
+        $newSessionId = (int)$conn->insert_id;
+
+        // Store the exact prediction and historical
+        // inputs used when creating this game.
+
+        $eventPayload = [
+            'session_id' => $newSessionId,
+
+            'run_id' => $runId,
+
+            'size' => $size,
+
+            'image_mode' => $imageMode,
+
+            'model' => $prediction['model'],
+
+            'window_size' =>
+                $prediction['window_size'],
+
+            'history_count' =>
+                $prediction['history_count'],
+
+            'cold_start' =>
+                $prediction['cold_start'],
+
+            'average_moves' =>
+                $prediction['average_moves'],
+
+            'average_seconds' =>
+                $prediction['average_seconds'],
+
+            'predicted_difficulty' =>
+                $prediction['predicted_difficulty'],
+
+            'baseline_difficulty' =>
+                $prediction['baseline_difficulty'],
+
+            'reason' =>
+                $prediction['reason'],
+
+            'history' =>
+                $prediction['history']
+        ];
+
+        $eventJson = json_encode(
+            $eventPayload,
+            JSON_UNESCAPED_UNICODE |
+            JSON_THROW_ON_ERROR
+        );
+
+        $eventType = 'difficulty_prediction';
+
+        $eventStmt = $conn->prepare(
+            "INSERT INTO analytics_events (
+                user_id,
+                event_type,
+                payload
+             )
+             VALUES (?, ?, ?)"
+        );
+
+        $eventStmt->bind_param(
+            'iss',
+            $userId,
+            $eventType,
+            $eventJson
+        );
+
+        $eventStmt->execute();
+
+        $eventStmt->close();
+
+        // Read back the newly created session.
+
         $row = find_session(
             $conn,
             $userId,
             $runId,
             true
         );
+
+        if (!$row) {
+
+            reject_transaction(
+                $conn,
+                'Unable to read newly created game.',
+                500
+            );
+        }
+
+        // The game session and prediction event
+        // are committed in the same transaction.
 
         $conn->commit();
 
@@ -364,6 +432,10 @@ try {
             'session' => session_data($row)
         ]);
     }
+
+    // ==========================================
+    // VALIDATE REMAINING GAME ACTIONS
+    // ==========================================
 
     if (!in_array(
         $action,
@@ -413,7 +485,9 @@ try {
         );
     }
 
-    // COMPLETE: Read back verified completion.
+    // ==========================================
+    // COMPLETE: READ VERIFIED COMPLETION
+    // ==========================================
 
     if ($action === 'complete') {
 
@@ -490,6 +564,10 @@ try {
         );
     }
 
+    // ==========================================
+    // STATE VERSION VALIDATION
+    // ==========================================
+
     // Reject stale browser state.
 
     $expectedVersion =
@@ -518,7 +596,9 @@ try {
         );
     }
 
+    // ==========================================
     // ABANDON GAME
+    // ==========================================
 
     if ($action === 'abandon') {
 
@@ -556,7 +636,9 @@ try {
         ]);
     }
 
+    // ==========================================
     // MOVE TILE
+    // ==========================================
 
     $index = $body['tile_index'] ?? null;
 
@@ -631,6 +713,10 @@ try {
 
     $magicEarned = 0;
 
+    // ==========================================
+    // SAVE COMPLETED GAME AND LEADERBOARD SCORE
+    // ==========================================
+
     // Save exactly one score when solved.
 
     if ($completed) {
@@ -665,32 +751,71 @@ try {
 
         $stmt->execute();
 
-        // Award magic only on the verified completion transition.
-        // The session row is already locked; all writes share this transaction.
+        // ======================================
+        // G3: STRATEGIC MAGIC REWARDS
+        // ======================================
+
+        // Award magic only on the verified
+        // completion transition.
+        //
+        // The session row is already locked;
+        // all writes share this transaction.
+
         $magicEarned = match ($difficulty) {
             'easy' => 3,
             'normal' => 5,
             'hard' => 8,
-            default => throw new RuntimeException('Invalid stored difficulty.')
+            default => throw new RuntimeException(
+                'Invalid stored difficulty.'
+            )
         };
 
         $stmt = $conn->prepare(
-            "INSERT INTO magic_balances (user_id, balance)
+            "INSERT INTO magic_balances (
+                user_id,
+                balance
+             )
              VALUES (?, ?)
-             ON DUPLICATE KEY UPDATE balance = balance + VALUES(balance)"
+             ON DUPLICATE KEY UPDATE
+                 balance = balance + VALUES(balance)"
         );
-        $stmt->bind_param('ii', $userId, $magicEarned);
+
+        $stmt->bind_param(
+            'ii',
+            $userId,
+            $magicEarned
+        );
+
         $stmt->execute();
 
-        $rewardRequestId = 'completion:' . $sessionId;
+        $rewardRequestId =
+            'completion:' . $sessionId;
+
         $stmt = $conn->prepare(
-            "INSERT INTO magic_ledger
-                (user_id, session_id, delta, reason, request_id)
+            "INSERT INTO magic_ledger (
+                user_id,
+                session_id,
+                delta,
+                reason,
+                request_id
+             )
              VALUES (?, ?, ?, 'completion', ?)"
         );
-        $stmt->bind_param('iiis', $userId, $sessionId, $magicEarned, $rewardRequestId);
+
+        $stmt->bind_param(
+            'iiis',
+            $userId,
+            $sessionId,
+            $magicEarned,
+            $rewardRequestId
+        );
+
         $stmt->execute();
     }
+
+    // ==========================================
+    // RETURN AUTHORITATIVE GAME STATE
+    // ==========================================
 
     $updated = find_session(
         $conn,
