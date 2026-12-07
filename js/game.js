@@ -1439,3 +1439,209 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     initialize();
 });
+// ========================================
+// Visit-only Fallback Integration
+// Developer: Yunxue Wu
+// CSC 6370 - Project 3
+// ========================================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    "use strict";
+
+    const fallbackMessage = document.getElementById(
+        "fallback-message"
+    );
+
+    const fallbackLink = document.getElementById(
+        "visit-only-link"
+    );
+
+    const gameStatus = document.getElementById(
+        "game-status"
+    );
+
+    const magicStatus = document.getElementById(
+        "magic-status"
+    );
+
+    const prediction = document.getElementById(
+        "predicted-difficulty"
+    );
+
+    if (!fallbackMessage || !fallbackLink) {
+        return;
+    }
+
+    const defaultMessage =
+        "If the online game is unavailable, " +
+        "you can continue playing in temporary mode. " +
+        "Temporary scores and progress will not be saved.";
+
+    const unavailableMessage =
+        "The online service could not be reached or verified. " +
+        "You may recover your online game when service returns, " +
+        "or start a separate temporary puzzle. " +
+        "Temporary results will never be saved or synchronized.";
+
+    function showFallbackNotice() {
+
+        fallbackMessage.textContent =
+            unavailableMessage;
+
+        fallbackLink.textContent =
+            "Continue in Visit-only Mode";
+
+        fallbackLink.classList.remove("secondary");
+
+        fallbackLink.classList.add("primary");
+    }
+
+    function restoreFallbackNotice() {
+
+        fallbackMessage.textContent =
+            defaultMessage;
+
+        fallbackLink.textContent =
+            "Play in Visit-only Mode";
+
+        fallbackLink.classList.remove("primary");
+
+        fallbackLink.classList.add("secondary");
+    }
+
+    function inspectServiceStatus() {
+
+        const messages = [
+
+            gameStatus?.textContent || "",
+
+            magicStatus?.textContent || "",
+
+            prediction?.textContent || ""
+
+        ].join(" ").toLowerCase();
+
+        const failurePatterns = [
+
+            "database unavailable",
+
+            "database connection",
+
+            "service unavailable",
+
+            "request timed out",
+
+            "failed to fetch",
+
+            "networkerror",
+
+            "network error",
+
+            "invalid response from server",
+
+            "unable to verify",
+
+            "could not be verified",
+
+            "unable to restore",
+
+            "unable to load game history",
+
+            "unable to verify magic request",
+
+            "game history unavailable"
+
+        ];
+
+        const serviceFailure =
+            !navigator.onLine ||
+
+            failurePatterns.some(
+                pattern => messages.includes(pattern)
+            ) ||
+
+            prediction?.textContent.trim() === "Unavailable";
+
+        if (serviceFailure) {
+
+            showFallbackNotice();
+
+        } else {
+
+            restoreFallbackNotice();
+        }
+    }
+
+    const observer = new MutationObserver(
+        inspectServiceStatus
+    );
+
+    [
+        gameStatus,
+        magicStatus,
+        prediction
+    ].forEach(element => {
+
+        if (!element) {
+            return;
+        }
+
+        observer.observe(element, {
+
+            childList: true,
+
+            subtree: true,
+
+            characterData: true,
+
+            attributes: true,
+
+            attributeFilter: ["data-type"]
+
+        });
+    });
+
+    fallbackLink.addEventListener(
+        "click",
+        event => {
+
+            const confirmed = window.confirm(
+
+                "Switch to Visit-only Mode?\n\n" +
+
+                "Your online game will not be transferred " +
+                "to the temporary puzzle.\n\n" +
+
+                "Temporary progress, scores, magic points " +
+                "and achievements will not be saved.\n\n" +
+
+                "You can return to online mode later."
+
+            );
+
+            if (!confirmed) {
+
+                event.preventDefault();
+            }
+        }
+    );
+
+    window.addEventListener(
+        "offline",
+        showFallbackNotice
+    );
+
+    window.addEventListener(
+        "online",
+        inspectServiceStatus
+    );
+
+    window.addEventListener(
+        "pageshow",
+        inspectServiceStatus
+    );
+
+    inspectServiceStatus();
+
+});

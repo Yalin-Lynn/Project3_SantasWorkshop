@@ -8,6 +8,8 @@ if (empty($_SESSION['user_id'])) {
     exit;
 }
 
+define('P3_ALLOW_VISIT_ONLY', true);
+
 require_once __DIR__ . '/db.php';
 
 header('Cache-Control: no-store');
@@ -30,17 +32,28 @@ $csrfToken = htmlspecialchars(
     'UTF-8'
 );
 
-$stmt = $conn->prepare(
-    "SELECT theme, image_mode, board_size,
-            music_enabled, reduced_motion, auto_theme
-     FROM p3_preferences
-     WHERE user_id = ?"
-);
+try {
+    $stmt = $conn->prepare(
+        "SELECT theme, image_mode, board_size,
+                music_enabled, reduced_motion, auto_theme
+         FROM p3_preferences
+         WHERE user_id = ?"
+    );
 
-$stmt->bind_param('i', $userId);
-$stmt->execute();
+    $stmt->bind_param('i', $userId);
+    $stmt->execute();
 
-$prefs = $stmt->get_result()->fetch_assoc() ?: [];
+    $prefs = $stmt->get_result()->fetch_assoc() ?: [];
+    $stmt->close();
+} catch (mysqli_sql_exception $e) {
+    error_log('Game preferences unavailable: ' . $e->getMessage());
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        session_write_close();
+    }
+    header('Cache-Control: no-store');
+    header('Location: offline.php', true, 303);
+    exit;
+}
 
 $boardSize = (int)($prefs['board_size'] ?? 4);
 
@@ -160,6 +173,19 @@ $musicEnabled = (int)($prefs['music_enabled'] ?? 0);
             by sliding tiles into their correct positions.
         </p>
 
+    </section>
+
+    <section id="visit-only-fallback"
+             class="game-panel"
+             style="margin-bottom: 20px;">
+        <h2>Visit-only Mode</h2>
+        <p id="fallback-message" class="magic-description"
+           role="status" aria-live="polite">
+            If the online game is unavailable, you can continue playing
+            in temporary mode. Temporary scores and progress will not be saved.
+        </p>
+        <a id="visit-only-link" href="offline.php"
+           class="game-button secondary">Play in Visit-only Mode</a>
     </section>
 
     <div class="game-layout">

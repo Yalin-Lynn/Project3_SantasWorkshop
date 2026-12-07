@@ -1,0 +1,452 @@
+/* ========================================
+   Santa's Workshop - Visit-only Mode
+   Developer: Yunxue Wu
+   CSC 6370 - Project 3
+======================================== */
+
+/* 1. Visit-only theme variables */
+
+:root {
+    --offline-warning-bg: #fff3d6;
+    --offline-warning-border: #e6c96e;
+    --offline-warning-text: #75560d;
+
+    --offline-storage-bg: #e6f3e9;
+    --offline-storage-border: #a8cdb1;
+    --offline-storage-text: #245c38;
+}
+
+html[data-theme="night"] {
+    --offline-warning-bg: #392f1d;
+    --offline-warning-border: #94783d;
+    --offline-warning-text: #f5d88c;
+
+    --offline-storage-bg: #203c30;
+    --offline-storage-border: #47785b;
+    --offline-storage-text: #b5e5c4;
+}
+
+/* 2. Page layout */
+
+.offline-page {
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.offline-page .game-layout {
+    align-items: start;
+}
+
+.offline-page .game-panel {
+    min-width: 0;
+}
+
+.offline-page .game-intro {
+    margin-bottom: 24px;
+}
+
+/* 3. Temporary mode notice */
+
+.offline-notice {
+    padding: 22px 24px;
+    margin-bottom: 24px;
+
+    background: var(--offline-warning-bg);
+    color: var(--offline-warning-text);
+
+    border: 1px solid var(--offline-warning-border);
+    border-left: 5px solid var(--offline-warning-border);
+    border-radius: 12px;
+
+    overflow-wrap: anywhere;
+}
+
+.offline-notice h2 {
+    margin: 0 0 12px;
+
+    color: var(--offline-warning-text);
+
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+.offline-notice p {
+    margin: 8px 0;
+
+    color: var(--offline-warning-text);
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.offline-notice .game-button {
+    width: fit-content;
+    max-width: 100%;
+
+    margin: 16px 0 0;
+
+    padding: 10px 20px;
+
+    background: var(--game-panel);
+    color: var(--game-text);
+
+    border: 1px solid var(--offline-warning-border);
+}
+
+.offline-notice .game-button:hover {
+    border-color: var(--game-primary);
+}
+
+/* 4. Temporary storage status */
+
+.offline-storage-status {
+    padding: 16px;
+
+    background: var(--offline-storage-bg);
+    color: var(--offline-storage-text);
+
+    border: 1px solid var(--offline-storage-border);
+    border-radius: 10px;
+}
+
+.offline-storage-status strong {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 18px;
+    color: var(--offline-storage-text);
+}
+
+.offline-storage-status p {
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    color: var(--offline-storage-text);
+}
+
+/* 5. Unavailable features */
+
+.offline-feature-list {
+    margin: 0;
+    padding-left: 20px;
+
+    color: var(--game-muted);
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.offline-feature-list li {
+    margin-bottom: 5px;
+
+    overflow-wrap: anywhere;
+}
+
+.offline-feature-list li::marker {
+    color: var(--game-muted);
+}
+
+/* 6. Game controls */
+
+.offline-page .game-settings .game-button {
+    width: 100%;
+    min-height: 44px;
+}
+
+.offline-page .game-checkbox {
+    min-height: 28px;
+}
+
+.offline-page .game-checkbox input {
+    flex-shrink: 0;
+}
+
+.offline-page .game-field select {
+    max-width: 100%;
+}
+
+.offline-page #offline-theme {
+    margin-top: 12px;
+}
+
+.offline-page #offline-theme[aria-pressed="true"] {
+    border-color: var(--game-gold);
+}
+
+/* 7. Puzzle board */
+
+.offline-page .puzzle-container {
+    width: 100%;
+    max-width: 720px;
+    min-width: 0;
+
+    margin: 0 auto;
+}
+
+.offline-page .puzzle-board {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    aspect-ratio: 1 / 1;
+}
+
+.offline-page .puzzle-tile {
+    min-width: 0;
+    min-height: 0;
+
+    touch-action: manipulation;
+}
+
+.offline-page .puzzle-tile[aria-disabled="true"] {
+    cursor: default;
+}
+
+.offline-page .puzzle-tile.movable {
+    cursor: pointer;
+}
+
+.offline-page .tile-number[hidden] {
+    display: none !important;
+}
+
+/* 8. Reference picture */
+
+.offline-page .reference-image {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    object-fit: fill;
+
+    border-radius: 10px;
+    border: 1px solid var(--game-border);
+}
+
+/* 9. Temporary statistics */
+
+.offline-page .player-stat {
+    min-width: 0;
+
+    gap: 10px;
+}
+
+.offline-page .player-stat span {
+    overflow-wrap: anywhere;
+}
+
+.offline-page .player-stat strong {
+    flex-shrink: 0;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.offline-page .game-stat strong {
+    font-variant-numeric: tabular-nums;
+}
+
+/* 10. Game messages */
+
+.offline-page #offline-status {
+    min-height: 48px;
+
+    overflow-wrap: anywhere;
+}
+
+.offline-page #offline-victory {
+    overflow-wrap: anywhere;
+}
+
+.offline-page #offline-victory-details {
+    font-weight: bold;
+}
+
+/* 11. Night mode messages */
+
+html[data-theme="night"]
+.offline-page .game-status[data-type="success"] {
+    background: #203c30;
+    border-color: #47785b;
+    color: #b5e5c4;
+}
+
+html[data-theme="night"]
+.offline-page .game-status[data-type="warning"] {
+    background: #392f1d;
+    border-color: #94783d;
+    color: #f5d88c;
+}
+
+html[data-theme="night"]
+.offline-page .game-status[data-type="error"] {
+    background: #44252d;
+    border-color: #92505c;
+    color: #ffc3cb;
+}
+
+/* 12. Accessibility */
+
+.offline-page button:focus-visible,
+.offline-page select:focus-visible,
+.offline-page input:focus-visible,
+.offline-page a:focus-visible {
+    outline: 3px solid var(--game-gold);
+    outline-offset: 3px;
+}
+
+.offline-page .puzzle-tile:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: -4px;
+
+    box-shadow:
+        inset 0 0 0 6px #174c34;
+
+    z-index: 2;
+}
+
+.offline-page [hidden] {
+    display: none !important;
+}
+
+/* 13. Footer */
+
+body:has(.offline-page) .game-footer p {
+    margin: 6px 0;
+
+    line-height: 1.5;
+}
+
+body:has(.offline-page) .game-footer p:last-child {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+/* 14. Tablet layout */
+
+@media (max-width: 1100px) {
+
+    .offline-page .game-sidebar {
+        grid-column: 1 / -1;
+    }
+
+    .offline-page .reference-image {
+        max-width: 240px;
+    }
+
+    .offline-notice {
+        padding: 18px 20px;
+    }
+}
+
+/* 15. Mobile layout */
+
+@media (max-width: 760px) {
+
+    .offline-page {
+        padding: 20px 12px 30px;
+    }
+
+    .offline-page .game-layout {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 14px;
+    }
+
+    .offline-page .game-sidebar {
+        grid-column: auto;
+    }
+
+    .offline-notice {
+        padding: 16px;
+
+        margin-bottom: 18px;
+    }
+
+    .offline-notice h2 {
+        font-size: 18px;
+    }
+
+    .offline-notice p {
+        font-size: 13px;
+    }
+
+    .offline-notice .game-button {
+        width: 100%;
+    }
+
+    .offline-page .reference-image {
+        max-width: 200px;
+    }
+
+    .offline-page .game-stat {
+        min-width: 0;
+    }
+
+    .offline-page .game-stat strong {
+        font-size: 18px;
+    }
+}
+
+/* 16. Small mobile screens */
+
+@media (max-width: 420px) {
+
+    .offline-page {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .offline-notice {
+        padding: 12px;
+    }
+
+    .offline-page .game-panel {
+        padding: 10px;
+    }
+
+    .offline-page .game-stats {
+        gap: 5px;
+    }
+
+    .offline-page .game-stat strong {
+        font-size: 16px;
+    }
+
+    .offline-page .puzzle-board {
+        gap: 1px;
+        padding: 4px;
+    }
+
+    .offline-page
+    .puzzle-board[style*="--board-size: 10"]
+    .tile-number {
+        font-size: 8px;
+        min-width: 11px;
+        min-height: 11px;
+        padding: 1px;
+    }
+}
+
+/* 17. Reduced motion */
+
+html[data-reduced-motion="true"] .offline-page *,
+html[data-reduced-motion="1"] .offline-page * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .offline-page * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
