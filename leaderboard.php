@@ -89,6 +89,8 @@ $autoTheme = (int)($prefs['auto_theme'] ?? 0);
     </div>
 
     <nav aria-label="Main navigation">
+    <?php require __DIR__ . '/includes/navigation.php'; ?>
+</nav>
 
         <a href="index.php">Home</a>
 
