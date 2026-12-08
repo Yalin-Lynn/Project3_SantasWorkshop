@@ -184,59 +184,6 @@ $features = [
 
     <nav aria-label="Main navigation">
     <?php require __DIR__ . '/includes/navigation.php'; ?>
-</nav>
-
-        <a href="index.php" aria-current="page">
-            Home
-        </a>
-
-        <a href="profile.php">
-            My Profile
-        </a>
-        <a href="team.html">
-        Team
-        </a>
-
-        <?php if (is_file(__DIR__ . '/game.php')): ?>
-
-            <a href="game.php">
-                Play Game
-            </a>
-
-        <?php endif; ?>
-
-        <?php if (is_file(__DIR__ . '/leaderboard.php')): ?>
-
-            <a href="leaderboard.php">
-                Leaderboard
-            </a>
-
-        <?php endif; ?>
-
-        <?php if (is_file(__DIR__ . '/rewards.php')): ?>
-
-            <a href="rewards.php">
-                Gifts
-            </a>
-
-        <?php endif; ?>
-
-        <?php if (is_file(__DIR__ . '/story.php')): ?>
-
-            <a href="story.php">
-                Story
-            </a>
-
-        <?php endif; ?>
-
-        <?php if (is_file(__DIR__ . '/friends.php')): ?>
-
-            <a href="friends.php">
-                Friends
-            </a>
-
-        <?php endif; ?>
-
     </nav>
 
 </header>

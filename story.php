@@ -67,11 +67,11 @@ $username = $_SESSION['username'] ?? 'Player';
 
 <header class="site-header">
 
-    <<nav class="navbar" aria-label="Main navigation">
+    <nav class="navbar" aria-label="Main navigation">
 
-    <a class="brand" href=" ">
+    <a class="brand" href="index.php">
         🎅 Santa's Workshop
-    </a >
+    </a>
 
     <div class="nav-links">
         <?php require __DIR__ . '/includes/navigation.php'; ?>

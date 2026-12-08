@@ -21,13 +21,15 @@ foreach ($navigationItems as $file => $label):
 
     $isCurrent = $currentPage === $file;
 
-    if ($currentPage === 'challenge.php'
-        && $file === 'friends.php') {
+    if (
+        $currentPage === 'challenge.php'
+        && $file === 'friends.php'
+    ) {
         $isCurrent = true;
     }
 ?>
-    <a href=" 'UTF-8') ?>"
+    <a href="<?= htmlspecialchars($file, ENT_QUOTES, 'UTF-8') ?>"
        <?= $isCurrent ? 'aria-current="page"' : '' ?>>
         <?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?>
-    </a >
+    </a>
 <?php endforeach; ?>

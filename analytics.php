@@ -79,26 +79,6 @@ session_write_close();
 
     <nav class="analytics-nav" aria-label="Main navigation">
     <?php require __DIR__ . '/includes/navigation.php'; ?>
-</nav>
-
-        <a href="index.php">Home</a>
-
-        <a href="game.php">Play</a>
-
-        <a href="leaderboard.php">Leaderboard</a>
-
-        <a href="rewards.php">Rewards</a>
-
-        <a href="story.php">Story</a>
-
-        <a href="friends.php">Friends</a>
-
-        <a href="analytics.php" aria-current="page">
-            Analytics
-        </a>
-
-        <a href="profile.php">Profile</a>
-
     </nav>
 
 </header>

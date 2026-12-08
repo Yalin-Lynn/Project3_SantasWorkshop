@@ -128,26 +128,6 @@ $musicEnabled = (int)($prefs['music_enabled'] ?? 0);
 
     <nav aria-label="Main navigation">
     <?php require __DIR__ . '/includes/navigation.php'; ?>
-</nav>
-
-        <a href="index.php">Home</a>
-
-        <a href="game.php" aria-current="page">
-            Play
-        </a>
-
-        <a href="leaderboard.php">Leaderboard</a>
-
-        <a href="rewards.php">Rewards</a>
-
-        <a href="story.php">Story</a>
-
-        <a href="friends.php">Friends</a>
-
-        <a href="analytics.php">Analytics</a>
-
-        <a href="profile.php">Profile</a>
-
     </nav>
 
     <div class="game-user">
